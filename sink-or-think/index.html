@@ -130,10 +130,10 @@ summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
 </main>
 <script>
 // Lobbies without accounts: every player keeps a WebSocket to public MQTT message relays and
-// announces their own state there. Two relays are used at once, so one can be down.
+// announces their own state there. Three relays are used at once, so any can be down or blocked; the first uses the normal web port.
 // Relays are public: only nicknames, paint colours, scores and answers are ever sent.
 window.peerRoom = async function () {
-  const HOSTS = window.RELAYS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], ROOT = 'sink-or-think/v2/';
+  const HOSTS = window.RELAYS || ['wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], ROOT = 'sink-or-think/v2/';
   if (!window.WebSocket) return null;
   const me = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
   const enc = new TextEncoder(), dec = new TextDecoder(), rooms = new Map();
