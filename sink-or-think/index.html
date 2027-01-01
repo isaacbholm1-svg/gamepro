@@ -81,10 +81,8 @@ label{display:grid;gap:9px}
 </main>
 <main id="more" hidden>
 <div class="wrap bar2"><button id="moreback" type="button">Back</button><b>Settings</b></div>
-<section style="background:var(--bg)"><div class="wrap sec" style="padding-bottom:40px"><label for="packs">Topics<select id="packs"></select></label>
-<label for="secs">Time per question<select id="secs"><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></label>
-<button id="sound" class="ghost" type="button"></button>
-<p class="soft">Today's seven always uses every topic and 30 seconds. Scores are saved in this browser only.</p></div></section>
+<section style="background:var(--bg)"><div class="wrap sec" style="padding-bottom:40px"><button id="sound" class="ghost" type="button"></button>
+<p class="soft">Every question uses all topics and a 25-second timer. Scores are saved in this browser only.</p></div></section>
 <div class="wrap" id="stats"></div>
 <section style="background:var(--deep)"><div class="wrap sec"><h2>What you can find</h2><ul id="tiers"></ul><p class="soft">Rarity is an estimate of how quickly most people think of an answer, not live player data. Small typos are forgiven, and wrong guesses only cost time.</p></div></section>
 </main>
@@ -1359,13 +1357,13 @@ KKCC.CC.CC.C`)
 <script>
 // Fleet race: live lobbies over the page's shared room. Nothing is stored; a lobby lasts while people are in it.
 // The host's presence holds the state of the race. Every player's presence holds their name, paint and answer.
-window.fleet = function ({ stage, esc, cap, on, ask, icon, open, home, stop, timer, replay, chime, tone, chips, pick, mineBox, mineRow, mineForm, mineFormOn, newFuse, earned, MAXHP, pts, Q, S, save, PAINTS }) {
+window.fleet = function ({ stage, esc, cap, on, ask, icon, open, home, stop, timer, replay, chime, tone, chips, pick, mineBox, mineRow, mineForm, mineFormOn, newFuse, earned, MAXHP, pts, Q, S, save, PAINTS, SECS }) {
   const MAX = 10, SOLO = !!window.peerRoom, $ = id => document.getElementById(id);
   // On its own website the game uses message relays; inside Claude it uses the page's room
   let link = null;
   const connect = () => { if (!link) { link = Promise.resolve(SOLO ? window.peerRoom() : window.claude && window.claude.use ? window.claude.use('room') : null).catch(() => null); link.then(x => { if (!x) link = null; }); } return link; };
   if (!SOLO) connect();
-  const rules = { n: 5, s: 30, pack: S.packs, clash: true, ko: false, type: '0' };
+  const rules = { n: 5, clash: true, ko: false, type: '0' };
   const code = () => Array.from({ length: 5 }, () => 'ABCDEFGHJKMNPQRTUVWXYZ'[Math.floor(Math.random() * 22)]).join('');
   const obj = x => x && typeof x === 'object' ? x : {};
   const int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi ? x : null;
@@ -1468,12 +1466,12 @@ window.fleet = function ({ stage, esc, cap, on, ask, icon, open, home, stop, tim
   const answerOf = (p, g) => { const a = obj(obj(p.presence).a); return a.k === key(g) ? int(a.v, -1, Q[g.q[g.r]].items.length - 1) : null; };
   function launch() {
     if (rules.type === '2') return launchMine();
-    const old = S.packs; S.packs = rules.pack; const set = pick(rules.ko ? 10 : rules.n, q => q.items.length >= 6); S.packs = old;
-    const g = { id: code(), phase: 'ask', r: 0, q: set.map(q => Q.indexOf(q)), sc: {}, pub: net.isPublic, s: rules.s, clash: rules.clash, ...(rules.ko ? { ko: 1, alive: crew().map(p => p.peer).slice(0, MAX) } : {}) };
+    const set = pick(rules.ko ? 10 : rules.n, q => q.items.length >= 6);
+    const g = { id: code(), phase: 'ask', r: 0, q: set.map(q => Q.indexOf(q)), sc: {}, pub: net.isPublic, s: SECS, clash: rules.clash, ...(rules.ko ? { ko: 1, alive: crew().map(p => p.peer).slice(0, MAX) } : {}) };
     net.askedAt = Date.now(); setRace(g); tick();
   }
   // ---------- Sea mine ----------
-  const mineSet = () => { const old = S.packs; S.packs = rules.pack; const l = pick(10, q => q.items.length >= 20).map(q => Q.indexOf(q)); S.packs = old; return l; };
+  const mineSet = () => pick(10, q => q.items.length >= 20).map(q => Q.indexOf(q));
   // Only the host knows when the fuse ends. It is never sent to anyone, so nobody can peek.
   const light = g => { net.fuseAt = Date.now() + newFuse(g.rule); };
   function launchMine() {
@@ -1531,7 +1529,7 @@ window.fleet = function ({ stage, esc, cap, on, ask, icon, open, home, stop, tim
   function steer(all, now) {
     const g = net.g;
     if (g.mine && g.phase !== 'lobby') return steerMine(all, now);
-    if (g.phase === 'ask' && (afloat(all, g).every(p => answerOf(p, g) !== null) || now - net.askedAt > (int(g.s, 10, 60) || 30) * 1000 + 3000)) {
+    if (g.phase === 'ask' && (afloat(all, g).every(p => answerOf(p, g) !== null) || now - net.askedAt > (int(g.s, 10, 60) || SECS) * 1000 + 3000)) {
       const q = Q[g.q[g.r]], got = afloat(all, g).map(p => [p.peer, answerOf(p, g)]), res = {}, sc = { ...g.sc };
       got.forEach(([p, v]) => { const alone = v !== null && v >= 0 && (g.clash === false || got.filter(x => x[1] === v).length === 1), n = alone ? pts(q.items[v]) : 0; res[p] = [v === null ? -1 : v, n]; sc[p] = (sc[p] || 0) + n; });
       let alive = g.alive;
@@ -1575,11 +1573,11 @@ window.fleet = function ({ stage, esc, cap, on, ask, icon, open, home, stop, tim
   function lobbyScreen(all, fresh) {
     stage.innerHTML = `<div class="card"><p class="soft">${net.isPublic ? 'Public lobby' : 'Private lobby'}</p><h2>Code ${net.code}</h2><p class="soft">${net.isPublic ? `Anyone ${SOLO ? 'who opens this website' : 'in the game'} can join from the list, or with this code.` : 'Only people with this code can join.'}</p><button id="copycode" class="ghost" type="button">Copy code</button></div>
       <h2 style="font-size:29px">Aboard, ${all.length} of ${MAX}</h2>${lanes(all, {})}
-      ${net.host ? `<div class="card"><h2 style="font-size:29px">Rules</h2><div class="rules"><label for="rm" style="grid-column:1/-1">Game<select id="rm"><option value="0">Classic: highest score wins</option><option value="1"${rules.type === '1' ? ' selected' : ''}>Knockout: lowest score sinks</option><option value="2"${rules.type === '2' ? ' selected' : ''}>Sea mine: pass it before it blows</option></select></label><label for="rn" id="rnl"${rules.type !== '0' ? ' hidden' : ''}>Rounds<select id="rn">${opts([3, 5, 7, 10], rules.n)}</select></label><label for="rs" id="rsl"${rules.type === '2' ? ' hidden' : ''}>Seconds<select id="rs">${opts([15, 20, 30, 45, 60], rules.s)}</select></label><label for="rp">Topics<select id="rp">${opts(['All', ...new Set(Q.map(q => q.pack))], rules.pack)}</select></label><label for="rc" id="rcl"${rules.type === '2' ? ' hidden' : ''}>Same answer<select id="rc"><option value="1">Nobody scores</option><option value="0"${rules.clash ? '' : ' selected'}>Everyone scores</option></select></label></div><div id="minehelp"${rules.type === '2' ? '' : ' hidden'}>${mineForm()}</div></div><button id="launch" class="go" type="button"${all.length < 2 ? ' disabled' : ''}>${all.length < 2 ? 'Waiting for another player' : 'Start'}</button>` : '<p>Waiting for the host to start.</p>'}`;
+      ${net.host ? `<div class="card"><h2 style="font-size:29px">Rules</h2><div class="rules"><label for="rm" style="grid-column:1/-1">Game<select id="rm"><option value="0">Classic: highest score wins</option><option value="1"${rules.type === '1' ? ' selected' : ''}>Knockout: lowest score sinks</option><option value="2"${rules.type === '2' ? ' selected' : ''}>Sea mine: pass it before it blows</option></select></label><label for="rn" id="rnl"${rules.type !== '0' ? ' hidden' : ''}>Rounds<select id="rn">${opts([3, 5, 7, 10], rules.n)}</select></label><label for="rc" id="rcl"${rules.type === '2' ? ' hidden' : ''}>Same answer<select id="rc"><option value="1">Nobody scores</option><option value="0"${rules.clash ? '' : ' selected'}>Everyone scores</option></select></label></div><div id="minehelp"${rules.type === '2' ? '' : ' hidden'}>${mineForm()}</div></div><button id="launch" class="go" type="button"${all.length < 2 ? ' disabled' : ''}>${all.length < 2 ? 'Waiting for another player' : 'Start'}</button>` : '<p>Waiting for the host to start.</p>'}`;
     if (fresh) replay(stage, 'in'); else chime(2);
     on('copycode', async () => { try { await navigator.clipboard.writeText(net.code); $('copycode').textContent = 'Copied'; } catch (e) { $('copycode').textContent = 'Copying was blocked here'; } });
     if (!net.host) return;
-    [['rn', 'n', Number], ['rs', 's', Number], ['rp', 'pack', String], ['rc', 'clash', v => v === '1'], ['rm', 'type', v => { $('rnl').hidden = v !== '0'; $('rcl').hidden = $('rsl').hidden = v === '2'; $('minehelp').hidden = v !== '2'; rules.ko = v === '1'; return v; }]].forEach(([id, k, f]) => $(id).addEventListener('change', e => { rules[k] = f(e.target.value); }));
+    [['rn', 'n', Number], ['rc', 'clash', v => v === '1'], ['rm', 'type', v => { $('rnl').hidden = v !== '0'; $('rcl').hidden = v === '2'; $('minehelp').hidden = v !== '2'; rules.ko = v === '1'; return v; }]].forEach(([id, k, f]) => $(id).addEventListener('change', e => { rules[k] = f(e.target.value); }));
     mineFormOn(); on('launch', launch);
   }
   function askScreen(all, g) {
@@ -1587,7 +1585,7 @@ window.fleet = function ({ stage, esc, cap, on, ask, icon, open, home, stop, tim
     const wait = () => { stage.innerHTML = '<div class="card"><h2>Answer locked in</h2><p id="waiting" class="soft"></p></div>' + lanes(crew(), net.g); };
     if (self && !afloat([self], g).length) { stage.innerHTML = `<div class="card"><p class="soft">Round ${g.r + 1}. You're watching this one.</p><h2>Name ${esc(q.title)}</h2><p id="waiting" class="soft"></p></div>` + lanes(all, g); return; }
     if (self && answerOf(self, g) !== null) return wait();
-    ask(q, { secs: int(g.s, 10, 60) || 30, sub: `Round ${g.r + 1} of ${g.q.length}. ${g.ko ? 'Lowest score this round sinks.' : g.clash === false ? 'The rarest answer sails furthest.' : 'Matching answers score nothing.'}` }, item => {
+    ask(q, { secs: int(g.s, 10, 60) || SECS, sub: `Round ${g.r + 1} of ${g.q.length}. ${g.ko ? 'Lowest score this round sinks.' : g.clash === false ? 'The rarest answer sails furthest.' : 'Matching answers score nothing.'}` }, item => {
       if (!net || net.seen !== k) return;
       net.room.presence({ a: { k, v: item ? q.items.indexOf(item) : -1 } }).catch(() => {}); wait(); tick();
     });
@@ -1635,7 +1633,7 @@ const pts = i => i ? TIER[i.t][1] : 0;
 
 // ---------- saved state (this browser only) ----------
 const KEY = 'sink-or-think-1';
-let S = { best: {}, games: 0, treasure: 0, daily: null, streak: 0, found: {}, paint: 0, packs: 'All', secs: '30', sound: true };
+let S = { best: {}, games: 0, treasure: 0, daily: null, streak: 0, found: {}, paint: 0, sound: true };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -1696,7 +1694,8 @@ const chime = t => tone([[180, 140], [330], [330, 392], [330, 440, 523], [392, 4
 function rng(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function shuffle(a, r = Math.random) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const packNames = [...new Set(Q.map(q => q.pack))];
-const pool = f => { const p = Q.filter(q => (S.packs === 'All' || q.pack === S.packs) && (!f || f(q))); return p.length >= 4 ? p : Q.filter(q => !f || f(q)); };
+const pool = f => { const p = Q.filter(q => !f || f(q)); return p; };
+const SECS = 25; // the same for every timed question
 // Spread packs out, so a game isn't seven geography questions in a row
 function pick(n, f) {
   const by = {}; shuffle(pool(f)).forEach(q => (by[q.pack] = by[q.pack] || []).push(q));
@@ -1807,7 +1806,7 @@ function run(key, name, list, opt, done) {
 function daily() {
   const day = dayNo();
   if (S.daily && S.daily.day === day) { open("Today's seven", 0); return dailyEnd(false); }
-  run('daily', "Today's seven", dailySet(day), { secs: 30 }, () => {
+  run('daily', "Today's seven", dailySet(day), { secs: SECS }, () => {
     S.streak = S.daily && S.daily.day === day - 1 ? S.streak + 1 : 1;
     S.topStreak = Math.max(S.topStreak || 0, S.streak);
     S.daily = { day, total: game.total, log: game.log }; save(); dailyEnd(true);
@@ -1825,14 +1824,14 @@ function dailyEnd(fresh) {
     try { await navigator.clipboard.writeText(t); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Copying was blocked here'; }
   });
 }
-const free = () => run('free', 'Quick seven', pick(7), { secs: +S.secs }, () => finish('free', game.total, 'out of 700', logList(game.log), free));
+const free = () => run('free', 'Quick seven', pick(7), { secs: SECS }, () => finish('free', game.total, 'out of 700', logList(game.log), free));
 
 function survival() {
   open('Survival'); let air = 3, n = 0, deck = [];
   const step = () => {
     if (!air) return finish('survival', n, n === 1 ? 'question survived' : 'questions survived', logList(game.log), survival);
     if (!deck.length) deck = pick(40);
-    const q = deck.pop(), secs = Math.max(8, 30 - n * 2);
+    const q = deck.pop(), secs = Math.max(8, SECS - n * 2);
     $('pts').textContent = `Air ${air}`;
     ask(q, { secs, sub: `${secs} seconds. A miss or a Pebble costs one air tank.` }, item => {
       if (!item || item.t === 1) air--; if (item) n++;
@@ -1947,7 +1946,7 @@ function party(sea) {
           on('next', round); return;
         }
         stage.innerHTML = `<p class="soft">Round ${r} of ${deck.length}</p><h2>Pass the phone to ${esc(crew[i])}</h2><button id="ready" class="go" type="button">I'm ${esc(crew[i])}, show the question</button>`;
-        on('ready', () => ask(q, { secs: +S.secs, sub: crew[i] + ', keep it secret' }, item => { got.push(item); turn(); }));
+        on('ready', () => ask(q, { secs: SECS, sub: crew[i] + ', keep it secret' }, item => { got.push(item); turn(); }));
       };
       turn();
     };
@@ -1975,7 +1974,7 @@ function book() {
 }
 
 // ---------- home ----------
-const net = window.fleet({ stage, esc, cap, on, ask, icon, open, home, stop, timer, replay, chime, tone, chips, pick, mineBox, mineRow, mineForm, mineFormOn, newFuse, earned, MAXHP, pts, Q, S, save, PAINTS });
+const net = window.fleet({ stage, esc, cap, on, ask, icon, open, home, stop, timer, replay, chime, tone, chips, pick, mineBox, mineRow, mineForm, mineFormOn, newFuse, earned, MAXHP, pts, Q, S, save, PAINTS, SECS });
 function mineMenu() {
   open('Sea mine');
   stage.innerHTML = `${mineBox(true, 'Pass it before it blows', '2 to 10 players')}<div class="card"><h2>How it works</h2><ul class="how"><li>Name something that fits to pass the mine on. No repeats.</li><li>The fuse is hidden and keeps burning from player to player.</li><li>Wrong guesses cost nothing but time.</li><li>If it blows while you hold it, you lose a heart.</li><li>Rare answers score more, and enough points earn an extra heart.</li><li>Last one afloat wins.</li></ul></div><button id="online" class="go" type="button">Play online</button><button id="local" type="button">Play on one phone</button>`;
@@ -1998,10 +1997,6 @@ $('modes').innerHTML = MODES.map(m => `<button type="button"${m[5] ? ` class="${
 [...$('modes').children].forEach((b, i) => { b.style.setProperty('--i', i); b.addEventListener('click', () => MODES[i][2]()); });
 on('moreback', home);
 $('tiers').innerHTML = [5, 4, 3, 2, 1].map(t => `<li>${icon(t)}${TIER[t][0]}<b>${TIER[t][1]} points</b></li>`).join('');
-$('packs').innerHTML = `<option value="All">Everything (${Q.length} questions)</option>` + packNames.map(p => `<option value="${p}">${p} (${Q.filter(q => q.pack === p).length})</option>`).join('');
-$('packs').value = packNames.includes(S.packs) ? S.packs : 'All'; $('secs').value = S.secs;
-$('packs').addEventListener('change', e => { S.packs = e.target.value; save(); });
-$('secs').addEventListener('change', e => { S.secs = e.target.value; save(); });
 on('sound', () => { S.sound = !S.sound; save(); drawHome(); chime(3); });
 on('quit', home);
 function drawHome() {
