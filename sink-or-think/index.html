@@ -37,7 +37,7 @@ canvas{image-rendering:pixelated;display:block}
 .soft{color:var(--soft);font-size:20px}
 .ic{width:32px;height:28px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#sea{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#sea{position:fixed;left:0;bottom:0;z-index:-1;pointer-events:none}
 #wave{position:fixed;inset:0;z-index:9;pointer-events:none;transform:translateY(-120%)}
 #wave.on{animation:sweep .7s steps(12) both}
 #wave svg{width:100%;height:115%;display:block}
@@ -49,7 +49,7 @@ canvas{image-rendering:pixelated;display:block}
 <div id="wave" aria-hidden="true"></div>
 <style>
 #hero{position:relative;height:clamp(340px,50vh,460px);overflow:hidden;background:#3b86dc;color:var(--dark);border-bottom:4px solid var(--edge)}
-#hero canvas{position:absolute;inset:0;width:100%;height:100%}
+#hero canvas{position:absolute;left:0;bottom:0}
 #hero div{position:relative;text-align:center;padding:20px 16px 0}
 #hero h1{font-size:clamp(60px,18vw,104px);font-weight:700;color:var(--hot);text-shadow:4px 0 var(--dark),-4px 0 var(--dark),0 4px var(--dark),0 -4px var(--dark),4px 8px var(--dark),-4px 8px var(--dark),0 8px var(--dark);animation:drop .5s steps(6) both}
 @keyframes drop{from{transform:translateY(-120px)}}
@@ -60,10 +60,10 @@ canvas{image-rendering:pixelated;display:block}
 <style>
 #modes{padding-top:24px;display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
 #modes button{text-align:left;padding:14px;font-weight:400;line-height:1.2;font-size:20px;color:var(--soft);display:flex;flex-direction:column;align-items:flex-start;animation:up .3s steps(4) both;animation-delay:calc(var(--i)*40ms)}
-@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes up{from{transform:translateY(24px)}}
 #modes svg{width:36px;height:36px;margin-bottom:8px}
 #modes b{font-size:26px;font-weight:600;color:var(--ink);line-height:1.1;margin-bottom:4px}
-#modes .wide{grid-column:1/-1;background:var(--sun);color:var(--dark);display:grid;grid-template-columns:60px 1fr;column-gap:16px;align-items:center;padding:18px 16px}#modes .wide svg{width:60px;height:60px;margin:0;grid-row:1/3}#modes .wide b{font-size:37px;color:var(--dark);align-self:end}#modes .wide span{align-self:start}
+#modes .wide{grid-column:1/-1;background:var(--sun);color:var(--dark);display:grid;grid-template-columns:48px 1fr;column-gap:16px;align-items:center;padding:18px 16px}#modes .wide svg{width:48px;height:48px;margin:0;grid-row:1/3}#modes .wide b{font-size:37px;color:var(--dark);align-self:end}#modes .wide span{align-self:start}
 #stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;padding-block:26px;font-size:20px;color:var(--soft)}
 #stats .big{display:block;font-size:46px;color:var(--sun)}
 .sec{padding-block:24px;display:grid;gap:16px}.sec h2{font-size:34px}
@@ -94,13 +94,13 @@ label{display:grid;gap:9px}
 #stage{padding-top:24px;display:grid;gap:18px}
 #stage h2{font-size:clamp(33px,9vw,48px)}
 .card{background:var(--deep);padding:18px 16px;display:grid;gap:14px}
-#stage.in>*{animation:side .25s steps(5) both}@keyframes side{from{opacity:0;transform:translateX(50px)}}
+#stage.in>*{animation:side .25s steps(5) both}@keyframes side{from{transform:translateX(48px)}}
 .shake{animation:shake .3s steps(1)}@keyframes shake{0%,50%{transform:translateX(-8px)}25%,75%{transform:translateX(8px)}100%{transform:none}}
 #msg{min-height:25px;color:#ffb3a0}
 .find{text-align:center;padding:0;overflow:hidden}
-.find canvas{width:100%;height:216px}
-.find .txt{padding:14px 14px 20px;animation:up .25s 1.1s steps(4) both}.find .big{font-size:37px;overflow-wrap:anywhere}
-@keyframes pop{from{transform:scale(.2)}}
+
+@keyframes show{from{visibility:hidden}to{visibility:visible}}.find .txt{padding:14px 14px 20px;min-height:136px;animation:show .01s 1.1s both}.find .big{font-size:37px;overflow-wrap:anywhere}
+@keyframes pop{from{transform:translateY(-24px)}}
 .new{display:inline-block;background:var(--sun);color:var(--dark);padding:2px 10px;font-weight:600;font-size:20px;margin-top:8px}
 .meter{height:20px;background:var(--edge);padding:4px}.meter div{height:100%;background:repeating-linear-gradient(90deg,var(--sun) 0 8px,#0000 8px 12px)}
 .paints,.badges{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -112,16 +112,19 @@ label{display:grid;gap:9px}
 .opts{display:grid;gap:18px}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .opts button{min-height:66px;font-size:23px;line-height:1.15;overflow-wrap:anywhere}
 .opts .yes{background:var(--sun);color:var(--dark)}.opts .no{background:var(--hot);color:var(--dark);animation:shake .3s steps(1)}
-.log{list-style:none;margin:0;padding:4px 14px;background:var(--deep)}.log li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:4px dotted var(--card)}.log li:last-child{border:0}.log div{flex:1}.log b{font-weight:600;color:var(--sun)}.log small{display:block;color:var(--soft);font-size:20px;line-height:1.2}
-.lane.sunk{background:var(--deep);color:var(--soft)}.lane.sunk svg{opacity:.4;transform:rotate(35deg)}
+.log{list-style:none;margin:0;padding:4px 14px;background:var(--deep)}.log li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:4px solid var(--card)}.log li:last-child{border:0}.log div{flex:1}.log b{font-weight:600;color:var(--sun)}.log small{display:block;color:var(--soft);font-size:20px;line-height:1.2}
+.lane.sunk{background:var(--deep);color:var(--soft)}.lane.sunk svg{transform:scaleY(-1)}
 .rules{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}.rules select{background:var(--card)}
-.lanes{display:grid;border:4px solid var(--edge)}.lane{background:#2f69c4;padding:6px 10px;border-bottom:4px dotted #1b2a6b}.lane:last-child{border:0}.lane p{display:flex;justify-content:space-between;gap:10px}.lane b{font-weight:400;color:var(--sun)}
+.lanes{display:grid;border:4px solid var(--edge)}.lane{background:#2f69c4;padding:6px 10px;border-bottom:4px solid #1b2a6b}.lane:last-child{border:0}.lane p{display:flex;justify-content:space-between;gap:10px}.lane b{font-weight:400;color:var(--sun)}
 .lane>div{margin-right:72px}.lane span{display:block;transform:translateX(calc(var(--x)*100%));animation:race 1s steps(14) both}.lane svg{width:72px;height:42px;display:block}@keyframes race{from{transform:none}}
 #play button:disabled{background:var(--deep);color:var(--soft)}#play .opts .yes:disabled{background:var(--sun);color:var(--dark)}#play .opts .no:disabled{background:var(--hot);color:var(--dark)}#play .opts.two button:disabled:not(.yes):not(.no){opacity:.7}
 .score{font-size:98px;color:var(--sun)}
 details{background:var(--deep);padding:0 14px}details .ans{padding-bottom:14px}
 summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
 .topic{margin-bottom:8px}.topic .in{padding-bottom:18px;display:grid;gap:14px}.topic .ans{padding:0}
+.ans .ic{width:32px;height:28px}
+.mine{display:flex;align-items:center;gap:16px;background:#2f69c4;border:4px solid var(--edge);padding:12px 14px}.mine svg{width:48px;height:42px;flex:none}.mine.live svg{animation:tick .5s steps(2) infinite}@keyframes tick{50%{transform:translateY(-3px)}}.mine .big{font-size:29px;overflow-wrap:anywhere}
+.hulls{display:flex;gap:6px;flex:none}.hulls i{width:15px;height:21px;background:var(--hot);box-shadow:inset 0 0 0 3px var(--edge),inset 3px 6px #ffb3a0}.hulls i.gone{background:none;box-shadow:inset 0 0 0 3px var(--card)}.log li.now{color:var(--sun)}
 </style>
 <main id="play" hidden>
 <div class="wrap" id="bar"><button id="quit" type="button">Back</button><b id="name"></b><span id="pts"></span></div>
@@ -150,7 +153,7 @@ summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
 // announces their own state there. All are used at once, so any can be down or blocked. Most use the normal web port.
 // Relays are public: only nicknames, paint colours, scores and answers are ever sent.
 window.peerRoom = async function () {
-  const HOSTS = window.RELAYS || ['wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], NOSTR_HOSTS = window.NOSTR_RELAYS || ['wss://nos.lol', 'wss://relay.damus.io', 'wss://relay.primal.net', 'wss://nostr.mom', 'wss://offchain.pub'], ROOT = 'sink-or-think/v3/';
+  const HOSTS = window.RELAYS || ['wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], NOSTR_HOSTS = window.NOSTR_RELAYS || ['wss://nos.lol', 'wss://relay.damus.io', 'wss://relay.primal.net', 'wss://nostr.mom', 'wss://offchain.pub'], ROOT = 'sink-or-think/v4/';
   if (!window.WebSocket) return null;
   const me = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
   const enc = new TextEncoder(), dec = new TextDecoder(), rooms = new Map();
@@ -562,7 +565,7 @@ Culture|s|the surname of an actor who played James Bond in the official Eon film
 Culture|c|a member of the Fellowship of the Ring in Tolkien's novel|Frodo~frodo baggins, Gandalf / Legolas, Aragorn~strider / Sam~samwise~samwise gamgee~sam gamgee / Gimli, Pippin~peregrin took / Merry~meriadoc brandybuck, Boromir|Bilbo, Elrond, Faramir, Gollum, Saruman, Galadriel, Thorin
 Culture|c|a Taylor Swift original studio album released by the end of 2025|1989, Red / Fearless, Lover, Reputation / Midnights, Folklore, The Tortured Poets Department~tortured poets department~ttpd / Speak Now, Evermore, The Life of a Showgirl~life of a showgirl / Taylor Swift~debut|Teenage Dream, Sour, Jagged Little Pill, Melodrama, Lemonade, Ray of Light
 Culture|o|a musical instrument|guitar, piano, drums~drum / violin, flute, trumpet, saxophone, bass guitar~bass / cello, clarinet, harp, trombone, ukulele, harmonica, accordion, recorder, organ, keyboard~synthesizer, tuba, triangle, tambourine, banjo, bagpipes, xylophone, viola, double bass~upright bass / oboe, bassoon, french horn~horn, piccolo, mandolin, sitar, harpsichord, cymbals~cymbal, lute, maracas, bongos~bongo drums, didgeridoo, kazoo, castanets, cowbell, gong, timpani~kettle drum, marimba, theremin, lyre, kantele, cornet, euphonium, snare drum, glockenspiel, vuvuzela, whistle~tin whistle, ocarina, pan flute~pan pipes~panpipes, congas~conga, bugle, melodica / cor anglais~english horn, vibraphone, celesta, dulcimer, zither, balalaika, bouzouki, oud, koto, shamisen, erhu, guqin, guzheng, pipa, kora, djembe, tabla, cajon, bodhran, hurdy-gurdy, nyckelharpa, hardanger fiddle, concertina, bandoneon, sackbut, serpent, crumhorn, shawm, clavichord, spinet, glass harmonica~glass armonica, ondes martenot, mbira~kalimba~thumb piano, steelpan~steel drum, handpan~hang drum, duduk, shakuhachi, flugelhorn, sousaphone, viola da gamba~viol, theorbo, cittern, charango, cuatro, jew's harp~jaw harp, guiro, claves, washboard, musical saw, otamatone, mellotron, stylophone, contrabassoon, basset horn, alphorn, shofar, rebab, sarod, veena, sarangi, autoharp, tubular bells, vibraslap, cabasa, tom-tom, agogo, daf|metronome, baton, tuning fork, amplifier, plectrum, songbook
-Culture|o|the name of a currency used today|euro, dollar / pound~pound sterling, yen, yuan~renminbi, rupee, peso, franc / krona, krone, real, rand, ruble~rouble, won, lira, zloty, baht, shekel, dirham, forint / koruna, ringgit, rupiah, dong, dinar, riyal~rial, shilling, naira, hryvnia, leu, dram, sol, bolivar, taka, cedi, birr / lari, manat, tenge, som, sum~soum, somoni, afghani, kwacha, pula, kwanza, metical, lempira, quetzal, guarani, boliviano, colon, cordoba, balboa, gourde, kyat, kip, riel, tugrik~togrog, pataca, rufiyaa, ngultrum, dalasi, leone, ariary, nakfa, ouguiya, loti, lilangeni, tala, paanga, vatu, kina, denar, lek, convertible mark~mark, guilder, dobra, escudo|drachma, peseta, florin, doubloon, ducat, sestertius, markka
+Culture|o|a currency used today|euro, dollar / pound~pound sterling, yen, yuan~renminbi, rupee, peso, franc / krona, krone, real, rand, ruble~rouble, won, lira, zloty, baht, shekel, dirham, forint / koruna, ringgit, rupiah, dong, dinar, riyal~rial, shilling, naira, hryvnia, leu, dram, sol, bolivar, taka, cedi, birr / lari, manat, tenge, som, sum~soum, somoni, afghani, kwacha, pula, kwanza, metical, lempira, quetzal, guarani, boliviano, colon, cordoba, balboa, gourde, kyat, kip, riel, tugrik~togrog, pataca, rufiyaa, ngultrum, dalasi, leone, ariary, nakfa, ouguiya, loti, lilangeni, tala, paanga, vatu, kina, denar, lek, convertible mark~mark, guilder, dobra, escudo|drachma, peseta, florin, doubloon, ducat, sestertius, markka
 Culture|o|a style of dance|ballet, salsa, hip hop~hip-hop / tango, waltz, tap~tap dance~tap dancing, breakdance~breaking~breakdancing, jazz~jazz dance / ballroom, foxtrot, swing, rumba, samba, flamenco, line dancing~line dance, contemporary, street dance, cha-cha~cha cha cha, belly dance~belly dancing, disco, twerking~twerk, irish dance~irish dancing~riverdance / quickstep, paso doble, jive, bachata, merengue, charleston, polka, lindy hop, modern dance~modern, folk dance, square dance~square dancing, can-can, pole dance~pole dancing, the twist~twist, robot~the robot, locking, popping, krump~krumping, voguing~vogue, macarena, mambo, boogie-woogie~boogie woogie, k-pop dance, capoeira, haka, hula, bollywood / viennese waltz, bolero, humppa, jenkka, mazurka, minuet, gavotte, polonaise, morris dance~morris dancing, clogging, kathak, bharatanatyam, odissi, kathakali, bhangra, garba, butoh, zumba, zouk, kizomba, lambada, cumbia, reggaeton, forro, fandango, sevillanas, tarantella, sirtaki, hora, kolo, letkajenkka~letkis~letkiss, schottische, quadrille, highland fling~highland dance, ceilidh, contra dance~contra, shag, balboa, west coast swing, hustle, turkey trot, bourree, pavane, galliard, sarabande, jitterbug, house~house dance, shuffle, gumboot dance, dabke, sega, soca, milonga, limbo|karaoke, sonnet, opera, origami, mosaic, juggling
 Culture|o|a Nintendo games console|Switch~nintendo switch, Wii / Game Boy, DS~nintendo ds, Nintendo 64~n64, GameCube / NES~nintendo entertainment system~famicom, SNES~super nintendo~super nes~super famicom~super nintendo entertainment system, Wii U, Switch 2~nintendo switch 2, 3DS~nintendo 3ds / Game Boy Advance~gba, Game Boy Color, Virtual Boy, Game & Watch / Color TV-Game~color tv game, 2DS~nintendo 2ds, DSi~nintendo dsi, Game Boy Micro, Game Boy Pocket, Game Boy Advance SP~gba sp, Pokémon Mini|Dreamcast, Game Gear, Saturn, PlayStation, Mega Drive, Atari Lynx, Vita
 Culture|c|one of Santa's reindeer|Rudolph / Dasher, Dancer / Prancer, Blitzen, Comet / Vixen, Cupid / Donner~donder~dunder|Sprinter, Snowball, Frosty, Twinkle, Jingle, Thunder
@@ -600,7 +603,20 @@ Sport|c|an event in the women's heptathlon|long jump, high jump / 100 metres hur
 Sport|c|an apparatus in Olympic artistic gymnastics|balance beam~beam, rings~still rings / floor~floor exercise / vault / parallel bars, uneven bars~asymmetric bars / pommel horse, horizontal bar~high bar|trampoline, ribbon, hoop, climbing rope, clubs
 Sport|s|the surname of a Formula 1 world champion (1950 to 2025)|Hamilton, Verstappen, Schumacher / Senna, Vettel, Räikkönen, Alonso, Norris / Rosberg, Button, Häkkinen, Lauda, Prost / Hill, Mansell, Piquet, Hunt, Stewart, Villeneuve, Fangio, Andretti, Clark / Farina, Ascari, Hawthorn, Brabham, Surtees, Hulme, Rindt, Fittipaldi, Scheckter, Jones|Bottas, Webber, Massa, Moss, Berger, Barrichello, Coulthard
 Sport|o|a martial art or combat sport|karate, judo, boxing / taekwondo, kung fu, wrestling, kickboxing, sumo / muay thai~thai boxing, jiu-jitsu~jujitsu~brazilian jiu-jitsu~bjj, mma~mixed martial arts, aikido, krav maga, fencing, capoeira, tai chi, kendo / ninjutsu, savate, sambo, wing chun, hapkido, jeet kune do, sanda~sanshou, kyokushin, wushu, greco-roman wrestling / kali~eskrima~arnis, silat~pencak silat, iaido, kyudo, naginata, vale tudo, lethwei, pankration, tang soo do, bajiquan, glima, kalaripayattu, bokator, shootfighting, catch wrestling, hema, bando, kurash, kabaddi, dambe, ssireum, vovinam, baguazhang, xing yi quan~xingyiquan, schwingen, combat sambo, pradal serey|yoga, pilates, archery, curling, parkour
-Sport|o|a position in football (soccer)|goalkeeper~keeper~goalie, striker / defender, midfielder, winger / centre-back~center back~central defender, left-back, right-back, forward, attacker / full-back, sweeper~libero, defensive midfielder~holding midfielder, attacking midfielder, central midfielder~centre midfielder, centre-forward~center forward, wing-back, left winger~left wing, right winger~right wing / second striker, false nine, inside forward, box-to-box midfielder, playmaker~number ten~number 10~trequartista, deep-lying playmaker~regista, left midfielder, right midfielder, wing-half, stopper, target man, half-back, anchor man|quarterback, shortstop, hooker, point guard, fly-half`;
+Sport|o|a position in football (soccer)|goalkeeper~keeper~goalie, striker / defender, midfielder, winger / centre-back~center back~central defender, left-back, right-back, forward, attacker / full-back, sweeper~libero, defensive midfielder~holding midfielder, attacking midfielder, central midfielder~centre midfielder, centre-forward~center forward, wing-back, left winger~left wing, right winger~right wing / second striker, false nine, inside forward, box-to-box midfielder, playmaker~number ten~number 10~trequartista, deep-lying playmaker~regista, left midfielder, right midfielder, wing-half, stopper, target man, half-back, anchor man|quarterback, shortstop, hooker, point guard, fly-half
+Culture|o|a car brand|Toyota, BMW, Ford, Volkswagen~vw, Mercedes-Benz~mercedes, Audi / Volvo, Tesla, Ferrari, Honda, Porsche, Nissan, Lamborghini / Kia, Hyundai, Mazda, Renault, Peugeot, Fiat, Skoda, Opel, Citroën, Chevrolet~chevy, Jeep, Subaru, Suzuki, Land Rover~range rover, Jaguar, Mitsubishi, Mini, Bugatti, Lexus, Bentley, Rolls-Royce, Aston Martin, Seat, Saab, Dodge, Cadillac, Maserati, McLaren / Alfa Romeo, Dacia, Buick, Chrysler, GMC, Lincoln, Infiniti, Acura, Smart, Lotus, Polestar, BYD, MG, Vauxhall, Lada, Ram, Hummer, Koenigsegg, Pagani, Cupra, Genesis, Pontiac, Daewoo, Isuzu, Daihatsu, Lancia, Rover, Rivian, Lucid, Nio, Geely, Trabant, DeLorean, Alpine, Abarth, Maybach / Ssangyong~kg mobility, Xpeng, Chery, Great Wall, Haval, Zeekr, Lynk & Co, Tata, Mahindra, Morgan, Caterham, TVR, Wiesmann, Rimac, Spyker, Hispano-Suiza, Oldsmobile, Plymouth, Mercury, Saturn, Studebaker, Packard, Duesenberg, AMC, Tatra, Wartburg, Zastava, Moskvitch, Volga, GAZ, UAZ, ZAZ~zaporozhets, DS, Simca, Borgward, NSU, DKW, Auto Union, Triumph, Austin, Morris, Hillman, Reliant, Jensen, Daimler, Noble, Ariel, Gumpert, Datsun, Scion, Holden, Hongqi, Wuling, Roewe, Maruti~maruti suzuki, Proton, Perodua, VinFast, Fisker, Aptera, Valmet
+Culture|o|a language|English, Spanish, French, German, Chinese~mandarin / Italian, Russian, Japanese, Swedish, Finnish, Portuguese, Arabic / Korean, Dutch, Polish, Danish, Norwegian, Greek, Turkish, Hindi, Latin, Estonian / Icelandic, Hungarian, Czech, Romanian, Ukrainian, Vietnamese, Thai, Hebrew, Irish~gaelic~gaeilge, Welsh, Swahili, Persian~farsi, Bulgarian, Croatian, Serbian, Slovak, Lithuanian, Latvian, Albanian, Indonesian, Cantonese, Urdu, Bengali~bangla, Punjabi, Tamil, Catalan, Basque, Afrikaans, Malay, Filipino~tagalog, Mongolian, Zulu, Kurdish, Armenian, Georgian, Slovenian~slovene, Maltese, Esperanto, Sami~northern sami / Scottish Gaelic, Breton, Cornish, Manx, Galician, Faroese, Greenlandic~kalaallisut, Frisian, Luxembourgish, Macedonian, Bosnian, Belarusian, Kazakh, Uzbek, Kyrgyz, Tajik, Turkmen, Azerbaijani~azeri, Pashto, Dari, Nepali, Sinhala~sinhalese, Marathi, Gujarati, Telugu, Kannada, Malayalam, Odia~oriya, Assamese, Khmer, Lao, Burmese, Tibetan, Uyghur, Javanese, Sundanese, Balinese, Maori~te reo maori, Hawaiian, Samoan, Tongan, Fijian, Hausa, Yoruba, Igbo, Xhosa, Shona, Amharic, Tigrinya, Oromo, Somali, Kinyarwanda, Kirundi, Lingala, Wolof, Fula~fulani, Twi~akan, Ewe, Sotho~sesotho, Tswana~setswana, Chichewa~chewa, Malagasy, Berber~tamazight, Coptic, Aramaic, Sanskrit, Quechua, Guarani, Aymara, Nahuatl, Navajo, Cherokee, Inuktitut, Cree, Ojibwe, Maya~yucatec maya, Yiddish, Ladino, Romani, Haitian Creole, Papiamento, Tok Pisin, Karelian, Livonian, Veps, Votic, Ingrian, Udmurt, Komi, Mari, Erzya, Moksha, Nenets, Skolt Sami, Inari Sami, Tatar, Chuvash, Bashkir, Chechen, Ossetian, Abkhaz, Silesian, Sorbian, Kashubian, Occitan, Corsican, Sardinian, Sicilian, Romansh, Scots, Ainu, Okinawan, Hokkien, Hakka, Shanghainese, Dhivehi~maldivian, Dzongkha, Tetum, Cebuano, Ilocano, Hmong, Klingon, Old Norse, Volapük, Interlingua, Toki Pona
+Nature|o|a mammal|dog, cat, lion, elephant, human~person, tiger, bear, cow / horse, monkey, mouse, whale, rabbit, giraffe, dolphin, wolf, fox, pig, zebra / deer, rat, squirrel, kangaroo, sheep, goat, hippopotamus~hippo, rhinoceros~rhino, gorilla, chimpanzee~chimp, leopard, cheetah, panda~giant panda, koala, seal, bat, hedgehog, camel, moose~elk, donkey, hare, otter, badger, reindeer~caribou, lynx, hamster, guinea pig / llama, alpaca, orangutan, jaguar, puma~cougar, walrus, sea lion, beaver, raccoon, skunk, platypus~duck-billed platypus, sloth, armadillo, anteater, meerkat, hyena, buffalo, bison, antelope, gazelle, warthog, wild boar~boar, polar bear, wolverine, orca~killer whale, porpoise, mole, lemur, weasel, stoat~ermine, ferret, mink, mongoose, porcupine, chipmunk, wombat, tasmanian devil, wallaby, opossum~possum, tapir, baboon, gibbon, ox, yak, mule, chinchilla, gerbil, shrew, narwhal, beluga, red panda, pangolin, manatee, dugong, okapi, coyote, jackal, dingo, lemming, vole / aardvark, aardwolf, echidna, numbat, bilby, bandicoot, quokka, quoll, sugar glider, tarsier, loris~slow loris, aye-aye, galago~bush baby, marmoset, tamarin, capuchin, mandrill, macaque, howler monkey, spider monkey, proboscis monkey, bonobo, capybara, agouti, paca, nutria~coypu, muskrat, marmot~groundhog~woodchuck, prairie dog, dormouse, jerboa, naked mole-rat, degu, mara, kudu, eland, impala, springbok, oryx, gnu~wildebeest, dik-dik, saiga, ibex, chamois, mouflon, musk ox, muntjac, roe deer, fallow deer, red deer, pronghorn, vicuña, guanaco, dromedary, peccary~javelina, babirusa, hyrax, genet, civet, binturong, coati, kinkajou, ringtail, olingo, marten~pine marten, polecat, sable, fisher, tayra, honey badger~ratel, maned wolf, dhole, fennec fox~fennec, arctic fox, raccoon dog~tanuki, caracal, serval, ocelot, fossa, tenrec, solenodon, desman, colugo, tree shrew, blue whale, humpback whale, sperm whale, minke whale, fin whale, pilot whale, bowhead whale, vaquita, leopard seal, elephant seal, ringed seal~saimaa ringed seal, grey seal, harp seal, flying squirrel, flying fox~fruit bat, vampire bat, ground squirrel, gopher, pika, elephant shrew~sengi, markhor, takin, nilgai, water buffalo, zebu, banteng, gaur, sloth bear, sun bear, spectacled bear
+Nature|o|a sea creature|fish, shark, whale, dolphin, octopus / crab, jellyfish, starfish~sea star, lobster, seahorse, squid, turtle~sea turtle, clownfish / seal, shrimp~prawn, stingray, eel, oyster, clam, orca~killer whale, tuna, swordfish, sea urchin, coral, mussel, pufferfish~blowfish, walrus, penguin, manta ray / krill, scallop, sea cucumber, sea anemone~anemone, cuttlefish, nautilus, barracuda, hammerhead~hammerhead shark, sea lion, manatee, narwhal, anglerfish, moray eel, sponge~sea sponge, barnacle, hermit crab, cod, salmon, herring, mackerel, sea snail, lionfish, angelfish, marlin, sunfish~mola mola, plankton, conch, sea slug~nudibranch, flying fish, limpet, cockle, whelk, sea snake, blobfish / abalone, copepod, isopod~giant isopod, horseshoe crab, sea spider, brittle star, feather star~crinoid, sea pen, sea squirt~tunicate, salp, pyrosome, comb jelly~ctenophore, portuguese man o' war~man of war, box jellyfish, vampire squid, dumbo octopus, mimic octopus, blue-ringed octopus, giant squid, colossal squid, coelacanth, lamprey, hagfish, gulper eel~pelican eel, viperfish, fangtooth, hatchetfish, lanternfish, oarfish, remora, pipefish, sea dragon~leafy sea dragon, mantis shrimp, pistol shrimp, langoustine, crayfish~spiny lobster, king crab, spider crab~japanese spider crab, fiddler crab, yeti crab, chiton, cowrie, periwinkle, geoduck, razor clam, tube worm~giant tube worm, christmas tree worm, bobbit worm, sand dollar, sea butterfly, stonefish, scorpionfish, triggerfish, parrotfish, surgeonfish~blue tang, butterflyfish, wrasse, goby, blenny, mudskipper, grouper, sawfish, guitarfish, chimaera~ghost shark, electric ray, eagle ray, dugong, porpoise, beluga, vaquita, tardigrade, arrow worm, diatom, foraminifera
+Culture|o|a job|doctor, teacher, police officer~policeman~cop, nurse, firefighter~fireman / chef~cook, dentist, lawyer, engineer, farmer, pilot, builder~construction worker, driver~bus driver~taxi driver, actor~actress, singer / plumber, electrician, mechanic, carpenter, scientist, artist, musician, writer~author, journalist, waiter~waitress, hairdresser~barber, accountant, programmer~software developer~developer, soldier, vet~veterinarian, pharmacist, cleaner, postman~mail carrier~postal worker, baker, butcher, architect, judge, politician, footballer, cashier, secretary, photographer, designer~graphic designer, astronaut / librarian, psychologist, surgeon, physiotherapist, paramedic, optician, midwife, social worker, translator, interpreter, tailor, welder, roofer, painter, gardener, florist, fisherman, miner, sailor, captain, flight attendant~cabin crew, air traffic controller, train driver, truck driver~lorry driver, courier, estate agent~real estate agent, banker, economist, salesperson, receptionist, manager, security guard, detective, prison officer, biologist, chemist, physicist, geologist, astronomer, meteorologist, mathematician, historian, archaeologist, dancer, comedian, director, producer, editor, model, dj, composer, conductor, sculptor, animator, game designer, data scientist, tattoo artist, beautician, personal trainer, coach, referee, lifeguard, zookeeper, janitor~caretaker, bartender~barista, hunter, forester, lumberjack, locksmith, jeweller, magician, clown / actuary, anaesthetist, radiologist, cardiologist, dermatologist, paediatrician, podiatrist, chiropractor, orthodontist, speech therapist, occupational therapist, dietitian~nutritionist, undertaker~mortician, embalmer, notary, bailiff, diplomat, ambassador, lobbyist, auctioneer, curator, archivist, taxidermist, beekeeper, falconer, blacksmith, farrier, cooper, cobbler~shoemaker, glazier, glassblower, stonemason~mason, bricklayer, plasterer, tiler, chimney sweep, upholsterer, weaver, potter, bookbinder, luthier, piano tuner, watchmaker~horologist, cartographer, surveyor, hydrologist, volcanologist, seismologist, palaeontologist~paleontologist, entomologist, botanist, zoologist, marine biologist, ornithologist, mycologist, sommelier, brewer, distiller, cheesemaker, confectioner, chocolatier, pastry chef, perfumer, milliner, seamstress, stuntman~stunt performer, puppeteer, ventriloquist, acrobat, croupier, bookmaker, lexicographer, linguist, stenographer, proofreader, ghostwriter, cryptographer, ethicist, arborist, shepherd, dairy farmer, winemaker, roadie, foley artist, set designer, milkman, bouncer, valet, butler, nanny~au pair, astrologer, crane operator, scaffolder, diver, harbour pilot, lighthouse keeper, sign language interpreter
+Culture|o|a colour|red, blue, green, yellow / black, white, orange, purple, pink, brown / grey~gray, turquoise, gold, silver, violet, beige, navy~navy blue, light blue, dark blue, magenta, cyan, lime~lime green / maroon, teal, lilac, lavender, indigo, burgundy, cream, olive, peach, coral, crimson, aqua, mint, salmon, khaki, mustard, scarlet, ivory, bronze, tan, mauve, fuchsia, emerald, sky blue, baby blue, royal blue, ruby, amber, copper, charcoal, plum, apricot, rose / cerulean, chartreuse, vermilion, ochre, sienna~burnt sienna, umber~burnt umber, taupe, sepia, russet, puce, periwinkle, aquamarine, cobalt~cobalt blue, ultramarine, prussian blue, azure, sapphire, jade, viridian, sage, moss green, forest green, hunter green, celadon, pistachio, avocado, saffron, lemon, canary yellow, primrose, buff, ecru, eggshell, champagne, fawn, chestnut, auburn, mahogany, chocolate, hazel, ebony, jet black, slate, gunmetal, ash, pewter, platinum, pearl, alabaster, cerise, carmine, claret, oxblood, brick red, cardinal, rust, terracotta, tangerine, persimmon, heliotrope, wisteria, amethyst, aubergine~eggplant, mulberry, damson, byzantium, tyrian purple, carnation pink, hot pink, salmon pink, fallow, gamboge, cinnabar, alizarin, verdigris, glaucous, feldgrau, isabelline, falu red, bistre, ivory black
+Culture|o|a means of transport|car, bus, train, plane~aeroplane~airplane, bicycle~bike / boat, motorbike~motorcycle, ship, tram, taxi, helicopter, truck~lorry, metro~subway~underground / scooter, van, ferry, skateboard, horse, moped, submarine, hot air balloon, rocket, electric scooter~e-scooter, tractor, ambulance, kayak, canoe, yacht, sailing boat~sailboat / coach, caravan~camper van~motorhome, limousine, trolleybus, cable car~gondola lift, monorail, quad bike~atv, snowmobile, jet ski, hovercraft, cruise ship, rowing boat~rowboat, speedboat, raft, segway, roller skates~rollerblades, sled~sledge~sleigh, skis, unicycle, tricycle, tandem, rickshaw, tuk-tuk~auto rickshaw, horse and carriage~carriage, glider, airship~zeppelin~blimp, space shuttle, camel, donkey, funicular, pickup~pickup truck, suv, fire engine, tank, minibus, maglev~bullet train, elevator~lift, escalator, parachute / hang glider, paraglider, microlight~ultralight, autogyro~gyrocopter, seaplane, hydrofoil, catamaran, trimaran, dhow, junk, sampan, longship, trireme, galleon, clipper, schooner, barge~narrowboat, punt, dinghy, coracle, pedalo, hydroplane, paddle steamer~steamboat, tugboat, icebreaker, velomobile, penny-farthing, sidecar, kick sled~kicksled, dog sled, chariot, stagecoach, hansom cab, ox cart, palanquin~sedan chair, litter, jeepney, matatu, songthaew, travelator~moving walkway, zip line, chairlift, golf cart, go-kart, mobility scooter, wheelchair, hoverboard, pogo stick, stilts, elephant, llama, reindeer sleigh, bathyscaphe, jet pack, wingsuit, handcar, steam train~steam locomotive, road train, cargo bike, ekranoplan
+Culture|o|an item of clothing|t-shirt~tee, shirt, trousers~pants, socks~sock, shoes~shoe, jeans, hat / dress, jacket, skirt, coat, shorts, jumper~sweater, hoodie, gloves~glove, scarf, underwear~underpants / tie, bra, boots~boot, suit, cap, belt, trainers~sneakers, blouse, leggings, tights, cardigan, pyjamas~pajamas, vest, mittens~mitten, sandals~sandal, swimsuit~swimming costume, bikini, boxers~boxer shorts, polo shirt, beanie~woolly hat, tracksuit, high heels~heels, slippers / bow tie, waistcoat, blazer, dungarees~overalls, raincoat, dressing gown~bathrobe~robe, jumpsuit, tank top, stockings, swimming trunks~trunks, flip-flops, wellington boots~wellies, parka, fleece, windbreaker, tuxedo, kimono, kilt, poncho, sari, apron, knickers, thong, corset, turtleneck~polo neck, chinos, joggers~sweatpants, trench coat, onesie, earmuffs, baseball cap, balaclava, snood, shawl, beret, long johns~thermal underwear, petticoat, loafers, cloak, cape, headscarf / anorak, gilet, duffel coat, bolero, kaftan, sarong, toga, tunic, dirndl, lederhosen, jodhpurs, culottes, breeches, plus fours, cummerbund, cravat, ascot, spats, garter, suspenders~braces, leotard, tutu, negligee, camisole, bustier, girdle, muumuu, hanbok, cheongsam~qipao, ao dai, yukata, obi, hakama, salwar kameez, lehenga, kurta, sherwani, dhoti, dashiki, djellaba, thobe, abaya, hijab, burqa, niqab, fez, turban, sombrero, fedora, trilby, bowler hat, top hat, deerstalker, panama hat, bucket hat, ushanka, bonnet, clogs, espadrilles, moccasins, brogues, stilettos, mukluks, leg warmers, cagoule, pinafore, romper, harem pants, pashmina, stole, boa, muff, ruff, doublet, smock, sporran, catsuit, wetsuit, guayabera, gákti
+Science|o|a part or organ of the human body|heart, head, hand, arm, leg, eye, foot / nose, mouth, ear, brain, finger, toe, stomach, knee, lung, hair / liver, kidney, neck, shoulder, elbow, back, chest, tongue, tooth~teeth, skin, lip~lips, ankle, wrist, thumb, chin, forehead, cheek, belly button~navel, throat, bladder, intestine~bowel / hip, thigh, calf, shin, heel, eyebrow, eyelash, eyelid, nail~fingernail~toenail, palm, jaw, spleen, pancreas, gallbladder, appendix, muscle, blood vessel, vein, artery, nerve, spine, rib, skull, armpit, buttock~bottom, waist, nostril, gum, small intestine, large intestine~colon, oesophagus~esophagus, trachea~windpipe, tonsils~tonsil, biceps, triceps, pupil, iris, retina, cornea, eardrum, temple, scalp, knuckle, nape, sole, earlobe / thyroid, adrenal gland, pituitary gland, hypothalamus, pineal gland, thymus, parathyroid, lymph node, larynx~voice box, pharynx, epiglottis, uvula, diaphragm, aorta, vena cava, jugular vein, carotid artery, atrium, ventricle, duodenum, jejunum, ileum, caecum, rectum, ureter, urethra, cerebellum, cerebrum, brainstem, amygdala, hippocampus, spinal cord, sciatic nerve, optic nerve, cochlea, hammer bone, sclera, lens, septum, sinus, philtrum, achilles tendon, hamstring, quadriceps, deltoid, pectoral, trapezius, gluteus maximus, abdominals~abs, ligament, tendon, cartilage, meniscus, cuticle, sternum, clavicle~collarbone, patella~kneecap, femur, bone marrow, salivary gland, sweat gland, alveoli, bronchi, pleura, peritoneum, perineum, coccyx~tailbone, canine tooth, molar, incisor, wisdom tooth
+Culture|o|a tool|hammer, screwdriver, saw / drill, wrench~spanner, pliers, axe, knife, shovel~spade / chisel, tape measure, ladder, rake, scissors, spirit level~level, chainsaw, sandpaper, nail gun, allen key~hex key, file, crowbar, paintbrush, wheelbarrow, hoe, soldering iron, glue gun, vice~vise, clamp / mallet, sledgehammer, hacksaw, jigsaw, circular saw, handsaw, plane, sander, angle grinder, adjustable spanner~adjustable wrench, socket wrench~ratchet, stapler~staple gun, utility knife~stanley knife, wire cutters~wire stripper, bolt cutters, pickaxe, pitchfork, trowel, secateurs~pruning shears, shears, lawnmower, hedge trimmer, leaf blower, welding torch~welder, blowtorch, multimeter, toolbox, paint roller, putty knife, caulking gun, jack, plunger, torque wrench, impact driver, router, lathe, band saw, tweezers, needle, ruler, set square, calipers~vernier caliper, compass, magnifying glass, anvil / awl, adze, auger, bradawl, gimlet, spokeshave, drawknife, rasp, gouge, whetstone, mitre saw, mitre box, coping saw, fretsaw, tenon saw, scroll saw, reciprocating saw, tile cutter, grout float, plumb line~plumb bob, chalk line, stud finder, feeler gauge, micrometer, tap and die, punch, nail set, rivet gun, tin snips, mole grips~locking pliers, needle-nose pliers, pipe wrench, pipe cutter, basin wrench, scythe, sickle, machete, billhook, dibber, mattock, cultivator, strimmer~string trimmer, edger, log splitter, peavey, ball-peen hammer, claw hammer, tack hammer, jackhammer~pneumatic drill, heat gun, airbrush, tongs, bellows, crucible, oscilloscope, center punch, dremel~rotary tool, hole saw, countersink, dowel jig, biscuit joiner, thicknesser, planer, scraper, deburring tool, flush cutters
+Food|o|a drink|water, coffee, tea, milk, beer, cola~coke~coca-cola / orange juice, wine, juice, lemonade, apple juice, hot chocolate~cocoa, vodka / whisky~whiskey, rum, gin, champagne, cider, smoothie, milkshake, energy drink, iced tea, red wine, white wine, sparkling water, green tea, cappuccino, latte, espresso, pepsi, fanta, sprite, tequila, red bull / cognac, brandy, sake, martini, mojito, margarita, piña colada, cosmopolitan, gin and tonic, prosecco, rosé, port, sherry, vermouth, liqueur, sangria, mulled wine~glögi~glühwein, ginger beer, ginger ale, root beer, tonic water, cranberry juice, tomato juice, pineapple juice, grape juice, coconut water, almond milk, oat milk, soy milk, americano, macchiato, mocha, flat white, black tea, herbal tea, chai, matcha, bubble tea~boba, kombucha, eggnog, stout, lager, ale, porter, ipa, baileys, absinthe, sambuca, jägermeister, dr pepper, squash~cordial, buttermilk, kvass, mead, lassi, slush~slushie, aperol spritz, old fashioned, bloody mary / kefir, horchata, ayran, mate~yerba mate, rooibos, oolong, earl grey, white tea, mint tea, turkish coffee, cortado, ristretto, cold brew, affogato, frappé~frappuccino, sahlep, tepache, pulque, mezcal, pisco, cachaça, caipirinha, ouzo, raki, arak, grappa, limoncello, amaretto, kahlúa, campari, aperol, chartreuse, bénédictine, drambuie, cointreau, schnapps, aquavit~akvavit, slivovitz, palinka, calvados, armagnac, soju, baijiu, makgeolli, umeshu, sahti, sima, lonkero~long drink, salmiakki koskenkorva~salmari, koskenkorva, minttu, birch sap, sea buckthorn juice, blackcurrant juice, mai tai, daiquiri, negroni, manhattan, mint julep, white russian, black russian, sidecar, sazerac, moscow mule, bellini, mimosa, irish coffee, tom collins, singapore sling, long island iced tea, tequila sunrise, whiskey sour, irn-bru, vimto, mirinda, 7up, mountain dew, schweppes, monster, gatorade, powerade, ribena, yakult, ovaltine, horlicks, aguas frescas, sugarcane juice, hibiscus tea, chamomile tea, butter tea, pilsner, wheat beer, lambic, perry, cava, madeira, marsala, moscato, riesling, merlot, chardonnay, pinot noir, sauvignon blanc, cabernet sauvignon, malbec, shiraz~syrah, rioja, chianti
+Culture|o|a mythical creature|dragon, unicorn, vampire, mermaid, werewolf / ghost, zombie, fairy, troll, giant, phoenix, goblin, elf, witch / centaur, minotaur, pegasus, cyclops, dwarf, medusa~gorgon, kraken, griffin~gryphon, bigfoot~sasquatch, loch ness monster~nessie, yeti~abominable snowman, sphinx, ogre, gnome, hydra, leprechaun, demon / cerberus, chimera, basilisk, siren, banshee, sea serpent, satyr~faun, nymph, harpy, hippogriff, manticore, golem, imp, pixie, gargoyle, kelpie, selkie, jackalope, chupacabra, genie~djinn~jinn, ghoul, wyvern, cockatrice, kitsune, tengu, kappa, oni, thunderbird, wendigo, mothman, jersey devil, boogeyman~bogeyman, tooth fairy, titan, valkyrie, fenrir, jörmungandr, angel, devil / draugr, huldra, nøkken~näkki~nix, tomte~nisse~tonttu, hiisi, iku-turso, ajatar, maahinen, baba yaga, domovoi, rusalka, leshy, firebird, zmey, strigoi, nosferatu, dullahan, pooka~púca, changeling, brownie, boggart, redcap, will-o'-the-wisp, black shuck, wyrm, lindworm, amphisbaena, catoblepas, ouroboros, hippocampus, scylla, charybdis, echidna, typhon, lamia, empusa, dryad, naiad, nereid, oread, ammit, apep, lamassu, anzu, pazuzu, simurgh, roc, ifrit, marid, naga, garuda, makara, rakshasa, vetala, yaksha, qilin~kirin, pixiu, nian, jiangshi, baku, yuki-onna, tanuki, nue, kasa-obake, tsuchinoko, gumiho, haetae, bunyip, yowie, drop bear, rainbow serpent, taniwha, menehune, quetzalcoatl, ahuizotl, alicanto, el cadejo, la llorona, mapinguari, curupira, encantado, tokoloshe, mokele-mbembe, anansi, impundulu~lightning bird, grootslang, ninki nanka, tikbalang, aswang, manananggal, kapre, sirin, alkonost, vodyanoy, barghest, questing beast, wolpertinger, tatzelwurm, peryton, hodag, squonk, skinwalker, champ, ogopogo
+Science|o|a gemstone or semi-precious stone|diamond, ruby, emerald / sapphire, amethyst, pearl, opal / topaz, jade, quartz, amber, turquoise, garnet, aquamarine / moonstone, onyx, citrine, lapis lazuli, rose quartz, tiger's eye, peridot, agate, obsidian, jasper, tourmaline, malachite, tanzanite, zircon, coral, jet, crystal~rock crystal / alexandrite, spinel, carnelian, chalcedony, chrysoprase, bloodstone, labradorite~spectrolite, sunstone, amazonite, kunzite, morganite, heliodor, iolite, andalusite, hematite, pyrite, fluorite, rhodochrosite, rhodonite, sodalite, chrysoberyl, sardonyx, sard, smoky quartz, ametrine, prasiolite, aventurine, charoite, larimar, sugilite, ammolite, tsavorite, demantoid, almandine, pyrope, spessartine, grossular, hessonite, rubellite, indicolite, benitoite, painite, red beryl~bixbite, taaffeite, musgravite, jeremejevite, grandidierite, sphene~titanite, kyanite, apatite, diopside, scapolite, danburite, serpentine, howlite, variscite, unakite, moldavite, chrysocolla, azurite, dioptase, hiddenite, euclase, phenakite, zoisite, idocrase~vesuvianite, seraphinite, lepidolite, sphalerite, cat's eye, nephrite, jadeite, goshenite, moissanite`;
 
   // Country relations. Tiers come from the country table.
   const COUNTRY_LISTS = `
@@ -783,10 +799,34 @@ a US state crossed or bordered by the Mississippi River|Minnesota, Wisconsin, Io
   sci('an element with six or fewer letters in its name', bySpelling(elements, s => s.length <= 6));
   'ABCNPRST'.split('').forEach(l => sci('an element beginning with ' + l, bySpelling(elements, s => s[0] === l)));
 
+  // More answers for the open topics: title|tier|answers
+  const EXTRA = `
+a programming language|5|CoffeeScript, Elm, PureScript, ReasonML, Idris, Agda, Coq~rocq, Lean, Io, Ballerina, Chapel, Gleam, Mojo, Odin, Vala, D, Hack, Logo, Modula-2, Eiffel, PL/I, SNOBOL, Oberon, Self, Dylan, AWK, sed, Raku, Common Lisp, Emacs Lisp, AutoHotkey, AppleScript, LabVIEW, Max, Pure Data, SAS, Stata, Octave, Wolfram Language~mathematica, Maple, Q, J, K, Befunge, Whitespace, LOLCODE, Malbolge, Piet, Chef, Turing, BCPL, B, CUDA, GLSL, HLSL, Cython, MicroPython, XQuery, PL/SQL, T-SQL, Postscript, UnrealScript, Haxe, Ceylon, Fantom, Boo, Pony, Red, Rebol, Factor, Standard ML~sml, Miranda, Euphoria, ColdFusion, Ring, Hy, Terra, Carbon, Move, Vyper, Cairo, QBasic, FreeBASIC, Small Basic, Alice, Blockly, PICAXE, Cobra
+a dog breed|5|Akbash, Alaskan Klee Kai, American Bulldog, American Eskimo Dog, American Foxhound, American Staffordshire Terrier~amstaff, American Water Spaniel, Anatolian Shepherd~kangal, Appenzeller Sennenhund, Australian Silky Terrier~silky terrier, Australian Terrier, Barbet, Basset Fauve de Bretagne, Bearded Collie, Belgian Tervuren~tervuren, Groenendael, Laekenois, Bergamasco, Berger Picard, Black Russian Terrier, Black and Tan Coonhound~coonhound, Boerboel, Boykin Spaniel, Bracco Italiano, Broholmer, Brussels Griffon~griffon bruxellois, Canaan Dog, Cardigan Welsh Corgi, Catahoula Leopard Dog~catahoula, Caucasian Shepherd~caucasian ovcharka, Cavapoo, Cesky Terrier, Chesapeake Bay Retriever, Chinese Crested, Clumber Spaniel, Cockapoo, Curly Coated Retriever, Czechoslovakian Wolfdog, Danish-Swedish Farmdog, Dogo Argentino, Drever, Entlebucher Mountain Dog, Estonian Hound, Estrela Mountain Dog, Eurasier, Field Spaniel, Fila Brasileiro, Finnish Hound~suomenajokoira, Flat Coated Retriever, German Shorthaired Pointer, German Wirehaired Pointer, German Spitz, Giant Schnauzer, Glen of Imaal Terrier, Goldendoodle, Greater Swiss Mountain Dog, Greenland Dog, Hamiltonstövare, Hovawart, Irish Terrier, Irish Water Spaniel, Kai Ken, Kishu Ken, Korean Jindo~jindo, Kooikerhondje, Labradoodle, Lakeland Terrier, Lancashire Heeler, Maltipoo, Manchester Terrier, Miniature Pinscher, Mudi, Neapolitan Mastiff, Norrbottenspets~nordic spitz, Nova Scotia Duck Tolling Retriever~toller, Parson Russell Terrier, Perro de Presa Canario~presa canario, Peruvian Hairless Dog, Petit Basset Griffon Vendéen, Plott Hound, Podenco, Pudelpointer, Pumi, Pyrenean Shepherd, Rat Terrier, Redbone Coonhound, Russian Toy, Saarloos Wolfdog, Schapendoes, Shikoku, Sloughi, Small Munsterlander, Spanish Water Dog, Spinone Italiano, Stabyhoun, Sussex Spaniel, Swedish Elkhound~jämthund, Swedish Lapphund, Thai Ridgeback, Tosa Inu~tosa, Toy Fox Terrier, Treeing Walker Coonhound, Welsh Springer Spaniel, Wirehaired Pointing Griffon, Yakutian Laika, East Siberian Laika
+a type of tree|5|Douglas fir, Norway spruce, Scots pine, silver birch, downy birch, weeping willow, copper beech, holm oak, cork oak, red oak, English oak, sugar maple, Japanese maple, Norway maple, sweet chestnut, field maple, wild cherry, bird cherry, crab apple, hackberry, cottonwood, catalpa, paulownia~foxglove tree, tulip poplar, sweetgum, sassafras, persimmon, osage orange, kauri, rimu, totara, pohutukawa, karri, jarrah, wattle, banksia, araucaria, coast redwood, dawn redwood, bristlecone pine, stone pine, lodgepole pine, cedar of Lebanon, deodar, Lawson cypress, leylandii, box, strawberry tree, bay laurel~laurel, carob, tamarisk, date palm, coconut palm~coconut tree, banana tree, mango tree, avocado tree, orange tree, lemon tree, peach tree, walnut tree, cacao tree~cocoa tree, coffee tree, breadfruit tree, jackfruit tree, frankincense tree, myrrh, camphor, cinnamon tree, clove tree, nutmeg tree, moringa, tamarind, marula, mopane, quiver tree, traveller's palm, joshua tree, palo verde, mesquite, flame tree, ceiba, brazilwood, ipe, lignum vitae, iroko, sapele, wenge, zelkova, katsura, stewartia, service tree, spindle, buckthorn, grey alder, goat willow, swedish whitebeam
+a kind of bird|5|barn owl, tawny owl, snowy owl, eagle owl, great grey owl, pygmy owl, hawk owl, little owl, golden eagle, bald eagle, white-tailed eagle, harpy eagle, peregrine falcon~peregrine, hobby, red kite, honey buzzard, bearded vulture~lammergeier, emperor penguin, king penguin, arctic tern, great black-backed gull, herring gull, kittiwake, black guillemot, little auk, common scoter~scoter, goldeneye, tufted duck, long-tailed duck, gadwall, shoveler, garganey, whooper swan, mute swan, canada goose, barnacle goose, greylag goose, nene, black grouse, hazel grouse, grey partridge, water rail, spotted crake, common crane, great crested grebe, little egret, purple heron, night heron, glossy ibis, greater flamingo, marabou stork, hamerkop, jabiru, dodo, moa, elephant bird, passenger pigeon, wood pigeon, collared dove, turtle dove, stock dove, diamond dove, great spotted woodpecker, green woodpecker, black woodpecker, flicker, sapsucker, house martin, sand martin, swallow-tailed kite, song thrush, mistle thrush, ring ouzel, blackcap, whitethroat, willow warbler, wood warbler, reed warbler, sedge warbler, garden warbler, icterine warbler, firecrest, pied flycatcher, spotted flycatcher, flycatcher, coal tit, crested tit, willow tit, marsh tit, long-tailed tit, bearded reedling, golden oriole, carrion crow, hooded crow, siberian jay, magpie-lark, house sparrow, tree sparrow, greenfinch, redpoll, twite, serin, common rosefinch~rosefinch, pine grosbeak, snow bunting, reed bunting, corn bunting, ortolan bunting, lapland bunting, meadow pipit, tree pipit, yellow wagtail, white wagtail, grey wagtail, woodlark, shore lark, zebra finch, gouldian finch, java sparrow, cockatiel, lorikeet, rosella, galah, conure, african grey parrot~african grey, lovebird, eclectus, turaco, barbet, trogon, tody, kiskadee, kingbird, cowbird, grackle, bobolink, meadowlark, catbird, brown thrasher~thrasher, chickadee, titmouse, junco, towhee, warbler, vireo, anhinga, limpkin, sunbittern, screamer, curassow, guan, tinamou, seriema, butcherbird, currawong, honeyeater, fairy wren, pardalote, bird-of-paradise~bird of paradise, megapode, brush turkey, sunbird, spiderhunter, hornero, antbird, manakin, cotinga, cock-of-the-rock, oxpecker, whydah, widowbird, sandgrouse, pratincole, courser, stone-curlew, phalarope, jaeger, tropicbird, noddy, skimmer, storm petrel, prion
+a dinosaur|5|Abelisaurus, Achelousaurus, Acrocanthosaurus, Alamosaurus, Alioramus, Ampelosaurus, Anchiceratops, Anchiornis, Anchisaurus, Antarctopelta, Aquilops, Aragosaurus, Archaeoceratops, Australovenator, Austroraptor, Avimimus, Bactrosaurus, Bambiraptor, Barosaurus, Beipiaosaurus, Borogovia, Brachylophosaurus, Buitreraptor, Caudipteryx, Ceratosuchops, Cetiosaurus, Changyuraptor, Chilantaisaurus, Chindesaurus, Coahuilaceratops, Conchoraptor, Dacentrurus, Datousaurus, Diabloceratops, Dicraeosaurus, Dracorex, Dryosaurus, Dubreuillosaurus, Edmontonia, Einiosaurus, Eotyrannus, Erlikosaurus, Europasaurus, Eustreptospondylus, Falcarius, Fukuiraptor, Gargoyleosaurus, Gastonia, Gasosaurus, Giraffatitan, Gojirasaurus, Gryposaurus, Guanlong, Halszkaraptor, Haplocanthosaurus, Hesperosaurus, Huayangosaurus, Huehuecanauhtlus, Hylaeosaurus, Hypacrosaurus, Incisivosaurus, Jobaria, Khaan, Kritosaurus, Lesothosaurus, Lexovisaurus, Linheraptor, Lurdusaurus, Magyarosaurus, Maip, Malawisaurus, Mapusaurus, Megaraptor, Mei~mei long, Melanorosaurus, Minmi, Monolophosaurus, Mononykus, Mussaurus, Mymoorapelta, Neovenator, Nigersaurus, Noasaurus, Nothronychus, Omeisaurus, Ornitholestes, Orodromeus, Othnielia, Panoplosaurus, Pelecanimimus, Piatnitzkysaurus, Pinacosaurus, Polacanthus, Procompsognathus, Prosaurolophus, Proceratosaurus, Pyroraptor, Qianzhousaurus, Rajasaurus, Rapetosaurus, Regaliceratops, Rhabdodon, Riojasaurus, Rugops, Saichania, Sauropelta, Saurolophus, Saurornithoides, Saurornitholestes, Scutellosaurus, Segnosaurus, Shunosaurus, Siats, Sinoceratops, Sinornithosaurus, Sinraptor, Staurikosaurus, Stygimoloch, Struthiosaurus, Supersaurus, Talarurus, Tarchia, Telmatosaurus, Teratophoneus, Thescelosaurus, Torvosaurus, Tsintaosaurus, Turiasaurus, Udanoceratops, Unenlagia, Vulcanodon, Wendiceratops, Wuerhosaurus, Xenoceratops, Xiaotingia, Yi~yi qi, Zalmoxes, Zuniceratops, Zuul, Borealopelta, Halszkaraptor, Stegouros, Spicomellus, Jakapil, Bajadasaurus, Kulindadromeus, Tianyulong
+a fruit|5|ambarella, babaco, banana passionfruit, barberry, black sapote, buffaloberry, burmese grape, canistel, cempedak, cherry plum, cocoa fruit~cacao fruit, cornelian cherry, cupuacu, dewberry, desert lime, duku, emu berry, genip~mamoncillo, grewia, grumichama, honeyberry~haskap, hog plum, ice cream bean, illawarra plum, imbe, jambul, japanese plum, jocote, jostaberry, jujube, kaffir lime, key lime, mamey sapote~mamey, mammee apple, maypop, minneola, monstera fruit~monstera deliciosa, mountain soursop, nance, nannyberry, naranjilla~lulo, oregon grape, oroblanco, pepino~pepino melon, pineberry, pluot, pond apple, prickly pear, pulasan, red banana, rose apple, rowanberry, safou, santol, saskatoon berry~serviceberry, salmonberry, sorb apple, strawberry guava, sugar apple, surinam cherry, sweet lemon, sycamore fig, tangor, velvet apple, water apple, white currant, wineberry, wolfberry, wood apple, youngberry, arctic raspberry~arctic bramble, whortleberry, sour cherry~morello cherry, conference pear, granny smith~apple granny smith, mirabelle, santa claus melon, casaba, canary melon, winter melon
+a vegetable|5|amaranth, arrowroot, asparagus bean, bean sprouts, beet greens, borage, broccolini~tenderstem broccoli, broccoli rabe~rapini, burdock~gobo, caigua, cactus pads, celtuce, chinese broccoli~gai lan, choy sum, crookneck squash, cress~garden cress, curly kale, delicata squash, drumstick, elephant garlic, enoki, escarole, fiddleheads~fiddlehead fern, frisée, galangal, good king henry, hamburg parsley~root parsley, iceberg lettuce, komatsuna, kabocha, lamb's lettuce~corn salad, land cress, lollo rosso, luffa, mallow, malabar spinach, marrow, mashua, nettle~stinging nettle, new zealand spinach, orache, parsley root, pattypan squash, perilla, pointed cabbage, portobello, purple sprouting broccoli, ramps~wild garlic, red cabbage, romaine~cos lettuce, savoy cabbage, sea beet, seaweed~nori~kelp, spaghetti squash, tigernut, turnip greens, ulluco, wasabi, wax bean, welsh onion, white asparagus, white radish, winter squash, yacón, yam bean, yardlong bean, zucchini flower~courgette flower, acorn squash, red onion, baby corn, cherry tomato, chanterelle, ceps~porcini, shiitake, maitake, morel, oyster mushroom, black radish
+a cheese|5|abondance, aged cheddar~mature cheddar, anari, ardrahan, baby bel~babybel, banon, beaufort, beyaz peynir, bitto, bleu de bresse, bleu de gex, bocconcini, bra, brick cheese, brie de meaux, brocciu, buche de chevre, burgos, caciotta, caboc, cancoillotte, canestrato, casu marzu, chaource, chabichou, chaumes, chhena, chihuahua cheese, colby jack, cornish blue, coulommiers, crottin de chavignol, crowdie, dolcelatte, dorset blue vinny, dubliner, dunlop, esrom, explorateur, farmer's cheese, fourme d'ambert, fromage blanc, garrotxa, gammelost, geitost, grevé, herrgårdsost, hushållsost, prästost, humboldt fog, kasseri, kefalograviera, langres, laguiole, liptauer, majorero, manouri, maroilles, mont d'or, montasio, murazzano, olomoucké tvarůžky, oka, passendale, pecorino sardo, pecorino toscano, picodon, piave, ragusano, red windsor, robiola, rocamadour, saint-marcellin, saint-nectaire, salers, sbrinz, selles-sur-cher, shropshire blue, skyr, smoked gouda, string cheese, swaledale, tetilla, torta del casar, vacherin mont d'or, valençay, valdeón, vieux-boulogne, xynotyro, yorkshire blue, zamorano, aura cheese, turunmaa, juustoleipä, chaumont, gaperon, boerenkaas, old amsterdam, beemster, cashel blue, gubbeen, cornish brie, tunworth, baron bigod, kaschkawal, telemea, urda, sulguni, chechil
+a pasta shape|5|barbina, bringoli, cappellacci, cappelli d'angelo, capunti, cencioni, chifferi, ciriole, conchigliette, conchiglioni, cresti di gallo, cuoricini, elicoidali, fagottini, farfalloni, fedelini, filini, foglie d'ulivo, fricelli, fusilli bucati~fusilli col buco, fusilloni, gigli, gnocchetti, gomiti, gramigna, lagane, lanterne, lasagnette, linguettine, lorighittas, maccheroncelli, maccheroni alla chitarra, mafalda, marille, mezze maniche, mezzi rigatoni, mezzani, occhi di pernice, orecchioni, paglia e fieno, pansotti, passatelli, pennette, pennoni, perciatelli, pillus, pipe rigate~pipe, quadrefiore, quadrettini, ricciolini, risoni, ruote, sacchettoni, sfoglia, sorprese, spaghettini, spaghettoni, spirali, strangozzi, stringozzi, su filindeu, tagliolini, taglierini, testaroli, torchio, tortiglioni, trottole, tripoline, tuffoli, umbricelli, vermicelloni, vesuvio, ziti tagliati, zitoni, egg noodles, mafalde
+a herb or spice|5|achiote, agrimony, aleppo pepper, alexanders, alkanet, aniseed myrtle, apple mint, asafetida, baharat, barberry, basil mint, bay laurel, berbere, black cardamom, black cumin, black lime, black mustard, blue fenugreek, boldo, bouquet garni, burnet~salad burnet, calendula, camphor, cassia, chaat masala, chinese five spice, chipotle, cicely~sweet cicely, clary sage, comfrey, costmary, cubeb, culantro, dukkah, elderflower, fennel pollen, feverfew, filé powder, garlic chives, garlic mustard, gochugaru, green cardamom, harissa, herbes de provence, hoja santa, holy basil~tulsi, houttuynia, kokum, lemon myrtle, lemon thyme, lemon verbena, mastic, meadowsweet, mugwort, mustard powder, myrtle, orris root, panch phoron, pandan, pennyroyal, peppermint, perilla, pink salt~himalayan salt, pul biber, purslane, rosehip, safflower, sansho, sea salt, smoked paprika, smoked salt, spearmint, stevia, summer savory, sweet basil, tandoori masala, tansy, thai basil, togarashi~shichimi togarashi, vietnamese coriander, water pepper, wattleseed, wild thyme, winter savory, yarrow, zedoary, onion powder, garlic powder, ginger powder, vanilla bean, chili flakes~chilli flakes~red pepper flakes
+a musical instrument|5|acoustic guitar, electric guitar, classical guitar, lap steel guitar~steel guitar, twelve-string guitar, baritone horn, tenor horn, baritone saxophone, tenor saxophone, alto saxophone, soprano saxophone, bass clarinet, bass drum, bass trombone, alto flute, angklung, arpeggione, atabaque, aulos, balafon, barrel organ, bass flute, baryton, bell, bendir, berimbau, biwa, bombarde, bombo, bones, buccina, bullroarer, carillon, cavaquinho, chapman stick, chime~chimes~wind chimes, cimbalom, clavinet, concert flute, conch shell~conch, cornett, crotales, cuica, darbuka~doumbek, davul, dhol, dholak, dizi, domra, doira, dulcian, dutar, electric piano, electronic organ~hammond organ, english concertina, epinette, fiddle, fife, finger cymbals~zills, flageolet, fortepiano, frame drum, frula, gadulka, gayageum, geomungo, ghatam, gittern, grand piano, güira, guitarra portuguesa~portuguese guitar, guitarrón, gusli, hand bell~handbell, harmonium, hulusi, igil, jouhikko, kemenche, kaval, kena~quena, keytar, khene, komungo, langspil, launeddas, lituus, mandocello, mandola, melodeon, moog, morin khuur, mridangam, musette, musical box~music box, natural horn, ney, nose flute, octobass, oboe d'amore, ophicleide, organistrum, pandeiro, piccolo trumpet, pipe organ, player piano, psaltery, qanun, rainstick, ratchet, rattle, rebec, regal, repinique, rondador, ruan, sanshin, santoor~santur, saz~baglama, sheng, siku~zampona, singing bowl, sistrum, sleigh bells~jingle bells, slide whistle, spoons, surdo, suona, taiko, talharpa, talking drum, tambura~tanpura, tar, temple blocks, tenor drum, timbales, tiple, toy piano, tres, txistu, turntable~turntables, udu, uilleann pipes, upright piano, valiha, vihuela, wagner tuba, washtub bass, water drum, willow flute, whip, wood block~woodblock, xun, yangqin, zurna, electric violin, drum machine, sampler, launchpad, continuum
+a style of dance|5|acro dance, allemande, apache, arabesque, argentine tango, axé, ballet folklorico, ballroom tango, bamba, barn dance, baroque dance, batuque, black bottom, blues dance, boogaloo, boston, bourrée, bunny hop, cakewalk, calypso, carimbo, chacarera, chicken dance, chula, clog dance, cotillion, country and western dance~country dance, courante, csárdás, cueca, cumbia villera, dance hall~dancehall, danzón, ecossaise, electro dance, electric boogaloo, farandole, faroese chain dance~chain dance, fire dance, flash dance, floss~flossing, formation dance, freestyle, galop, ghoomar, gigue, gopak~hopak, grinding, halling, hambo, hokey cokey~hokey pokey, hornpipe, jarabe tapatío~mexican hat dance, jarana, jig, jota, jumpstyle, kabuki dance, kalbelia, kazachok, khon, krakowiak, kuchipudi, lambeth walk, ländler, lap dance, latin dance, legong, lezginka, litefeet, loure, manipuri, maxixe, memphis jookin, merenhouse, mohiniyattam, moonwalk, moshing, musette, neoclassical ballet, nightclub two step, norteño, oberek, one-step, passepied, peabody, polska, punta, purpuri, raqs sharqi, reel, rigaudon, rock and roll~rock 'n' roll, ronde, rueda de casino, running man, samba de gafieira, saltarello, sattriya, schuhplattler, seguidilla, shim sham, shuffle dance, slosh, soft shoe, soft-shoe shuffle, son cubano, springar, stepping~step dance, strathspey, sword dance, syrtos, tambourin, tecktonik, theatre dance~jazz funk, tinikling, trepak, troika, turfing, two-step~texas two-step, vallenato, varsovienne, verbunkos, volta, waacking, whirling dervish~sufi whirling, wheelchair dance, yangge, zapateado, zambra, zeybek, zorba, aerial silks, ice dance~ice dancing, lyrical~lyrical dance, tea dance, enkeliska~francaise
+a river|5|Aare, Adour, Alabama, Aller, Allier, Alz, Apure, Araguaia, Atbara, Awash, Bío Bío, Blue Nile, White Nile, Boyne, Bug, Caquetá, Cauca, Charente, Cher, Chari, Chenab, Cherwell, Chindwin, Colne, Connecticut, Cuanza, Cubango, Cunene, Dal~dalälven, Derwent, Desna, Dommel, Drau, Drin, Ems, Enns, Essequibo, Ergene, Exe, Forth, Flint, Gauja, Glomma, Gudenå, Havel, Hawkesbury, Hooghly, Huallaga, Huai, Ili, Ijssel, Isère, Ishim, Jhelum, Jubba, Juba, Kama, Karun, Katun, Kennebec, Kiso, Kura, Kuban, Kabul, Komati, Kuma, Lech, Lågen, Lim, Liao, Limmat, Lule~luleälven, Muonio~muonionjoki, Maritsa, Marañón, Mamoré, Medina, Merrimack, Mohawk, Mondego, Morava, Mur, Mures, Nahe, Naryn, Nelson, Ness, Nith, Nore, Noteć, Nemunas, Ogooué, Oka, Olenyok, Olt, Omo, Orne, Orontes, Paraíba, Pripyat, Purus, Putumayo, Paraguaçu, Parnaíba, Pilcomayo, Peace River, Pascagoula, Red Deer, Ribble, Rance, Regen, Roanoke, Ruhr, Rufiji, Ruvuma, Saale, Sabine, Saar, Salado, Salzach, Sambre, Saône, Savannah, Shinano, Shire, Siret, Skellefte, Skeena, Shatt al-Arab, Sutlej, Suwannee, Swan, Stour, Suir, Tana~teno, Tanaro, Tapajós, Tarim, Teifi, Test, Ticino, Tigre, Tobol, Trinity, Tummel, Tugela, Ume~umeälven, Ussuri, Vaal, Vardar, Var, Vienne, Vilaine, Vuoksi, Wabash, Warta, Wear, Welland, Werra, Xi, Xingu, Yalu, Yonne, Yellowstone, Yarra, Yser, Ångerman~ångermanälven, Kalix~kalixälven, Ounasjoki, Ivalojoki, Pielisjoki, Porvoonjoki, Loimijoki, Uskelanjoki, Paimionjoki, Karjaanjoki, Lapuanjoki, Kyrönjoki, Siikajoki, Kalajoki, Pyhäjoki, Simojoki
+a sport played with a ball|5|arena football, ball hockey, basque ball, bat and trap, beach rugby, beep baseball, blind football, bottle pool, bumper pool, calcio fiorentino, calcio storico, candlepin bowling, duckpin bowling, chinlone, corkball, cuju, flag football, flickerball, canadian football, footvolley, frontenis, frontón, futnet~football tennis, gateball, ground billiards, gym hockey, harpastum, horseball, hornussen, indoor soccer, international rules football, jorkyball, kemari, knattleikr, kin-ball, la soule, lapta, mesoamerican ballgame, motoball, nine-pin bowling~skittles, oină, one-pocket pool, paintball, pato, platform tennis, powerchair football, pushball, rink bandy, rink hockey, ringo, rugby fives, rugby league, rugby union, sitting volleyball, soft tennis, speedball, sphairee, squash tennis, street football, swingball, touch football, touch rugby, trigon, three-cushion billiards, unicycle hockey, valencian pilota, vigoro, wall ball, water basketball, water volleyball, wheelchair tennis, wheelchair rugby~murderball, xare, spikeball~roundnet, table football~foosball, pinball, skee-ball, wallyball, walking football, cageball
+a type of nut (as eaten)|4|salted peanut, honey roasted peanut~honey roasted nut, soy nut, pralined pecan~candied pecan, sugared almond, praline, smoked almond, corn nut, blanched almond, ground almond, red-skinned peanut, english walnut, pine kernel, filbert, groundnut, monkey nut, green almond, hemp seed, sunflower seed, pumpkin seed
+a type of nut (as eaten)|5|argan nut, baobab nut, breadnut, bunya nut, chilean hazel, cedar nut, galo nut, gabon nut, heartnut, illipe nut, jack nut, johnstone river almond, karuka, kukui nut, kurrajong, lotus seed, malabar chestnut, mongongo nut~manketti nut, mucuna, nipa nut, ogbono nut, paradise nut, pequi nut, pinyon nut~piñon, quandong, sapucaia nut, shagbark hickory, shea nut, souari nut, tropical almond, water caltrop, yellow walnut, yeheb nut, cream nut`;
+  const extra = {};
+  EXTRA.trim().split('\n').forEach(l => { const [t, n, list] = l.split('|'); (extra[t] = extra[t] || []).push(...list.split(', ').map(x => { const f = split(x); return { n: f[0], f, t: +n }; })); });
+
   LISTS.trim().split('\n').forEach(line => {
     const [pack, kind, title, tiers, decoys] = line.split('|');
     const items = tiers.split(' / ').flatMap((g, i) => g.split(', ').map(x => { const f = split(x); return { n: f[0], f, t: i + 1 }; }));
     if (tiers.split(' / ').length !== 5) errors.push('needs five tiers: ' + title);
+    // An extra that is already listed, under any of its names, is left out
+    const have = new Set(items.flatMap(i => i.f.map(norm)));
+    (extra[title] || []).forEach(i => { if (i.f.some(f => have.has(norm(f)))) return; i.f.forEach(f => have.add(norm(f))); items.push(i); });
     add(pack, title, items, (decoys || '').split(', ').filter(Boolean), {
       open: kind === 'o', sur: kind === 's',
       note: kind === 'o' ? 'An open topic: this is a big list, but not every possible answer.' : ''
@@ -1130,6 +1170,36 @@ KK..KYYK..KK
 KYKKKYYKKKYK
 .KYYYYYYYYK.
 ..KKKKKKKK..`),
+    mine: spr(`
+.......KK.......
+..KK..KSSK..KK..
+..KSKKKKKKKKSK..
+...KKGGGGGGKK...
+...KGGSSGGGGK...
+.KKGGSSGGGGGGKK.
+KSKGGSGGGGGGGKSK
+KSKGGGGGRRGGGKSK
+.KKGGGGGRRGGGKK.
+...KGGGGGGGGK...
+...KKGGGGGGKK...
+..KSKKKKKKKKSK..
+..KK..KSSK..KK..
+.......KK.......`),
+    boom: spr(`
+...K........K...
+.K..YY.YY.YY..K.
+...YYOYYYOYYY...
+..YYOOOOOOOOYY..
+.YYOORROORROOYY.
+..YOORRWWRROOY..
+.YYOOWWWWWWOOYY.
+.YOORWWWWWWROOY.
+.YYOOWWWWWWOOYY.
+..YOORRWWRROOY..
+.YYOORROORROOYY.
+..YYOOOOOOOOYY..
+...YYYOYYOYYY...
+.K...YY.YYY...K.`),
     m11: spr(`
 KK..........
 KWKWKW......
@@ -1176,15 +1246,16 @@ KKCC.CC.CC.C`)
     for (let i = 0; i < n; i++) { const s = Math.round(Math.sin(i / 3 + f / 5 + x) * (i / n) * 3); g.fillStyle = PAL.M; g.fillRect(x + s, base - i, 3, 1); g.fillStyle = PAL.N; g.fillRect(x + s, base - i, 1, 1); if (i % 5 === 2) g.fillRect(x + s + (i % 2 ? 3 : -2), base - i, 2, 1); }
   }
   function bubbles(g, w, h, f, n) {
-    for (let i = 0; i < n; i++) { const sp = .5 + (i * 7 % 5) / 6, y = h - (f * sp + i * 41) % (h * .45), x = (i * 53 + 11) % w + Math.round(Math.sin(f / 6 + i)), s = 2 + i % 3; g.fillStyle = '#a9d4ff'; if (s === 2) g.fillRect(x, Math.round(y), 2, 2); else { const Y = Math.round(y); g.fillRect(x + 1, Y, s - 1, 1); g.fillRect(x + 1, Y + s, s - 1, 1); g.fillRect(x, Y + 1, 1, s - 1); g.fillRect(x + s, Y + 1, 1, s - 1); } }
+    for (let i = 0; i < n; i++) { const sp = .5 + (i * 7 % 5) / 6, y = h - (f * sp + i * 41) % 46, x = (i * 53 + 11) % w + Math.round(Math.sin(f / 6 + i)), s = 2 + i % 3; g.fillStyle = '#a9d4ff'; if (s === 2) g.fillRect(x, Math.round(y), 2, 2); else { const Y = Math.round(y); g.fillRect(x + 1, Y, s - 1, 1); g.fillRect(x + 1, Y + s, s - 1, 1); g.fillRect(x, Y + 1, 1, s - 1); g.fillRect(x + s, Y + 1, 1, s - 1); } }
   }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // A low-resolution canvas shown at 3 or 4 screen pixels per art pixel
+  // Every sprite and scene uses art pixels of exactly this many screen pixels
+  const U = 3;
   function screen(canvas, paintBack, paintFront) {
     let back, w, h; const g = canvas.getContext('2d');
-    const size = () => { const cw = canvas.clientWidth, ch = canvas.clientHeight; if (!cw || !ch) return false; const u = cw < 560 ? 3 : 4, nw = Math.ceil(cw / u), nh = Math.ceil(ch / u); if (nw !== w || nh !== h) { w = canvas.width = nw; h = canvas.height = nh; back = document.createElement('canvas'); back.width = w; back.height = h; paintBack(back.getContext('2d'), w, h); } return true; };
+    const size = () => { const full = getComputedStyle(canvas).position === 'fixed', cw = full ? innerWidth : canvas.parentElement.clientWidth, ch = full ? innerHeight : canvas.parentElement.clientHeight; if (!cw || !ch) return false; const nw = Math.ceil(cw / U), nh = Math.ceil(ch / U); if (nw !== w || nh !== h) { w = canvas.width = nw; h = canvas.height = nh; canvas.style.width = w * U + 'px'; canvas.style.height = h * U + 'px'; back = document.createElement('canvas'); back.width = w; back.height = h; paintBack(back.getContext('2d'), w, h); } return true; };
     let f = 60; const draw = () => { if (document.hidden || !size()) return; g.drawImage(back, 0, 0); paintFront(g, w, h, f++); };
-    draw(); new ResizeObserver(draw).observe(canvas); if (!still) setInterval(draw, 110);
+    draw(); const ro = new ResizeObserver(draw); ro.observe(canvas.parentElement); addEventListener('resize', draw); if (!still) setInterval(draw, 110);
   }
   function hero(canvas) {
     const S = 32;
@@ -1208,42 +1279,61 @@ KKCC.CC.CC.C`)
     screen(canvas, (g, w, h) => { water(g, w, 0, h, 2); seabed(g, w, h); }, (g, w, h, f) => {
       for (let i = 0; i < Math.ceil(w / 28); i++) kelp(g, i * 29 + 6 + i * 13 % 9, h - 6, 16 + i * 11 % 22, f + i * 11);
       blit(g, 'coral', w * .3, h - 15); blit(g, 'coral', w * .82, h - 15);
-      blit(g, 'jelly', w * .86 + Math.sin(f / 20) * 4, h * .62 + Math.sin(f / 10) * 7); blit(g, 'minnow', (f * .9) % (w + 40) - 12, h * .7); blit(g, 'minnow', (f * .9 + 14) % (w + 40) - 12, h * .7 + 6);
-      bubbles(g, w, h, f, 12);
+      blit(g, 'minnow', (f * .9) % (w + 40) - 12, h - 38); blit(g, 'minnow', (f * .9 + 14) % (w + 40) - 12, h - 32);
+      bubbles(g, w, h, f, 8);
     });
   }
-  // The catch: the claw drops, grabs and lifts. Ends on its last frame.
-  const FIND = ['miss', 'pebble', 'shell', 'star', 'pearl', 'chest'];
+  // The dive: the submarine sinks from the surface to where the find lies, then the claw brings it up.
+  // Rarer finds lie deeper, so the sea gets darker and stranger on the way down.
+  const FIND = ['miss', 'pebble', 'shell', 'star', 'pearl', 'chest'], DEPTH = [70, 80, 150, 230, 330, 450];
+  const ABYSS = ['#4aa3ee', '#3b86dc', '#2f69c4', '#264fa6', '#203b87', '#1b2a6b', '#151f54', '#101742', '#0b1030'];
+  const diveTime = tier => .7 + DEPTH[tier] / 260;
   function haul(canvas, tier) {
-    const u = 3, w = canvas.width = Math.ceil(canvas.clientWidth / u), h = canvas.height = Math.ceil(canvas.clientHeight / u), g = canvas.getContext('2d'), c = paints();
-    const back = document.createElement('canvas'); back.width = w; back.height = h; const b = back.getContext('2d'); water(b, w, 0, h, 1); seabed(b, w, h);
-    const mid = Math.round(w / 2), floor = h - 22, up = 26, t0 = performance.now(), sparks = Array.from({ length: tier > 2 ? tier * 7 : 0 }, (_, i) => [i / (tier * 7) * 6.283, 14 + Math.random() * 22, ['#ffd23e', '#fff6e0', '#ff7a5c'][i % 3]]);
-    const ease = (a, z, k) => a + (z - a) * Math.max(0, Math.min(1, k));
+    const box = canvas.parentElement, w = canvas.width = Math.ceil(box.clientWidth / U), h = canvas.height = 96, g = canvas.getContext('2d'), c = paints();
+    canvas.style.width = w * U + 'px'; canvas.style.height = h * U + 'px';
+    const sky = 26, floor = sky + DEPTH[tier] + 62, H = floor + 16, tall = document.createElement('canvas'); tall.width = w; tall.height = H;
+    const b = tall.getContext('2d'); b.fillStyle = '#bfeaff'; b.fillRect(0, 0, w, sky);
+    for (let y = sky; y < H; y++) { const p = Math.min(ABYSS.length - 1.01, (y - sky) / 62), n = Math.floor(p), f = Math.max(0, (p - n - .6) / .4) * 16; for (let x = 0; x < w; x++) { b.fillStyle = ABYSS[f > BAYER[(y & 3) * 4 + (x & 3)] ? n + 1 : n]; b.fillRect(x, y, 1, 1); } }
+    // Rock walls creep in with depth, then the sandy floor
+    for (let y = sky + 90; y < H; y++) { const d = Math.min(16, (y - sky - 90) / 14), l = Math.round(d + Math.sin(y / 9) * 2 + Math.sin(y / 4)), r = Math.round(d + Math.sin(y / 7 + 2) * 2 + Math.sin(y / 5)); b.fillStyle = '#0e1238'; if (l > 0) b.fillRect(0, y, l, 1); if (r > 0) b.fillRect(w - r, y, r, 1); b.fillStyle = '#26306e'; if (l > 1) b.fillRect(l - 1, y, 1, 1); if (r > 1) b.fillRect(w - r, y, 1, 1); }
+    for (let x = 0; x < w; x++) { const y = floor + Math.round(hill(x, 4) / 3); b.fillStyle = '#d9a862'; b.fillRect(x, y, 1, H); b.fillStyle = '#f3cc8c'; b.fillRect(x, y, 1, 2); }
+    blit(b, 'coral', w * .16, floor - 7); blit(b, 'coral', w * .78, floor - 7);
+    const mid = Math.round(w / 2), t1 = .35, t2 = t1 + diveTime(tier), t3 = t2 + .35, t4 = t3 + .15, t5 = t4 + .4, t0 = performance.now();
+    const clamp = k => Math.max(0, Math.min(1, k)), mix = (a, z, k) => a + (z - a) * clamp(k), smooth = k => { k = clamp(k); return k * k * (3 - 2 * k); };
+    const sparks = Array.from({ length: tier > 2 ? tier * 7 : 0 }, (_, i) => [i / (tier * 7) * 6.283, 14 + Math.random() * 22, ['#ffd23e', '#fff6e0', '#ff7a5c'][i % 3]]);
+    const sights = [['cloud', 4, 6, 0], ['minnow', .2, 62, 9], ['minnow', .27, 68, 9], ['fish', .7, 120, -8], ['jelly', .2, 180, 0], ['fish', .25, 235, 10], ['jelly', .76, 290, 0], ['minnow', .6, 345, -9], ['jelly', .24, 400, 0]].filter(s => s[2] < floor - 34);
     const draw = () => {
-      const t = still ? 9 : Math.floor((performance.now() - t0) / 55) * .055, sx = ease(-26, mid - 12, t / .3);
-      const drop = t < .75 ? ease(12, floor - 4, (t - .3) / .4) : ease(floor - 4, up, (t - .8) / .4), py = t < .8 ? floor : drop + 4;
-      g.drawImage(back, 0, 0); kelp(g, 8, h - 6, 18, t * 9); kelp(g, w - 14, h - 6, 24, t * 9 + 4);
+      const t = still ? 99 : Math.floor((performance.now() - t0) / 50) * .05, f = t < 90 ? t * 9 : 0;
+      const top = sky - 9, rest = floor - 62, y = mix(0, 1, smooth((t - t1) / (t2 - t1))) * (rest - top) + top, x = mix(-26, mid - 12, t / t1), cam = Math.round(Math.max(0, Math.min(H - h, y - 26)));
+      g.drawImage(tall, 0, -cam);
+      if (cam < sky + 8) for (let i = 0; i < w; i++) { g.fillStyle = '#fff6e0'; g.fillRect(i, sky - cam + Math.round(Math.sin(i / 6 + f / 4) * 1.5), 1, 1); }
+      kelp(g, 20, floor + 2 - cam, 18, f); kelp(g, w - 26, floor + 2 - cam, 24, f + 4);
+      sights.forEach(([n, sx, sy, v]) => blit(g, n, (sx < 1 ? sx * w : sx) + v * (t < 90 ? t : 2), sy - cam + (n === 'jelly' ? Math.sin(f / 5) * 3 : 0), { flip: v < 0 }));
+      const sy = Math.round(y) - cam, hang = sy + 15, down = floor - cam - 15, drop = t < t4 ? mix(hang, down, (t - t2) / .3) : mix(down, hang + 4, (t - t4) / .4), py = t < t4 ? floor - cam - 12 : drop + 3;
+      // Headlights once it is dark
+      if (y - sky > 150) for (let i = 0; i < 26; i++) for (let k = -Math.floor(i / 3) - 1; k <= i / 3 + 1; k++) if ((i + k & 1) === 0) { g.fillStyle = '#ffe9a0'; if (x + 23 + i < w) g.fillRect(Math.round(x) + 23 + i, sy + 9 + k, 1, 1); }
       if (tier) blit(g, FIND[tier], mid - 8, py);
-      if (t > .3) { g.fillStyle = PAL.K; g.fillRect(mid - 1, 15, 2, Math.max(0, Math.round(drop) - 15)); const o = t > .75 && t < 9.5 ? 0 : 2, d = Math.round(drop); g.fillRect(mid - 9 - o, d, 18 + o * 2, 2); g.fillRect(mid - 11 - o, d + 1, 2, 11); g.fillRect(mid + 9 + o, d + 1, 2, 11); g.fillRect(mid - 9 - o, d + 11, 2, 2); g.fillRect(mid + 7 + o, d + 11, 2, 2); }
-      blit(g, 'sub', sx, 3, c);
-      const k = (t - 1.15) / .6; if (k > 0 && k < 1) sparks.forEach(([a, d, col]) => { g.fillStyle = col; const s = k < .6 ? 2 : 1; g.fillRect(Math.round(mid + Math.cos(a) * d * k), Math.round(up + 11 + Math.sin(a) * d * k), s, s); });
-      if (t < 1.8 && canvas.isConnected) requestAnimationFrame(draw);
+      if (t > t2) { const o = t > t3 ? 0 : 2, d = Math.round(drop); g.fillStyle = y - sky > 150 ? PAL.S : PAL.K; g.fillRect(mid - 1, sy + 14, 2, Math.max(0, d - sy - 14)); [[-9 - o, 0, 18 + o * 2, 2], [-11 - o, 1, 2, 11], [9 + o, 1, 2, 11], [-9 - o, 11, 2, 2], [7 + o, 11, 2, 2]].forEach(r => g.fillRect(mid + r[0], d + r[1], r[2], r[3])); }
+      blit(g, 'sub', x, sy, c);
+      if (t > t1 && t < t2) for (let i = 0; i < 7; i++) { const a = (f * 2 + i * 7) % 34; g.fillStyle = '#d8efff'; g.fillRect(Math.round(x + 4 + i * 5 % 18), Math.round(sy - 2 - a), a < 18 ? 2 : 1, a < 18 ? 2 : 1); }
+      const k = (t - t5) / .6; if (k > 0 && k < 1) sparks.forEach(([a, d, col]) => { g.fillStyle = col; const s = k < .6 ? 2 : 1; g.fillRect(Math.round(mid + Math.cos(a) * d * k), Math.round(hang + 11 + Math.sin(a) * d * k), s, s); });
+      if (t < t5 + .7 && canvas.isConnected) requestAnimationFrame(draw);
     };
     draw();
   }
-  window.ART = { svg, hero, backdrop, haul, FIND };
+  window.ART = { svg, hero, backdrop, haul, diveTime: t => still ? 0 : diveTime(t) + 1.2, FIND };
 })();
 </script>
 <script>
 // Fleet race: live lobbies over the page's shared room. Nothing is stored; a lobby lasts while people are in it.
 // The host's presence holds the state of the race. Every player's presence holds their name, paint and answer.
-window.fleet = function ({ stage, esc, cap, on, ask, icon, open, home, stop, replay, chime, tone, chips, pick, pts, Q, S, save, PAINTS }) {
+window.fleet = function ({ stage, esc, cap, on, ask, icon, open, home, stop, timer, replay, chime, tone, chips, pick, mineBox, hulls, fuse, HULLS, pts, Q, S, save, PAINTS }) {
   const MAX = 8, SOLO = !!window.peerRoom, $ = id => document.getElementById(id);
   // On its own website the game uses message relays; inside Claude it uses the page's room
   let link = null;
   const connect = () => { if (!link) { link = Promise.resolve(SOLO ? window.peerRoom() : window.claude && window.claude.use ? window.claude.use('room') : null).catch(() => null); link.then(x => { if (!x) link = null; }); } return link; };
   if (!SOLO) connect();
-  const rules = { n: 5, s: 30, pack: S.packs, clash: true, ko: false };
+  const rules = { n: 5, s: 30, pack: S.packs, clash: true, ko: false, type: '0' };
   const code = () => Array.from({ length: 5 }, () => 'ABCDEFGHJKMNPQRTUVWXYZ'[Math.floor(Math.random() * 22)]).join('');
   const obj = x => x && typeof x === 'object' ? x : {};
   const int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi ? x : null;
@@ -1255,13 +1345,15 @@ window.fleet = function ({ stage, esc, cap, on, ask, icon, open, home, stop, rep
     const g = obj(p.presence).g; if (!g || typeof g !== 'object') return null;
     if (!['lobby', 'ask', 'show', 'end'].includes(g.phase)) return null;
     if (g.phase !== 'lobby' && (!Array.isArray(g.q) || g.q.length < 1 || g.q.length > 10 || g.q.some(i => int(i, 0, Q.length - 1) === null) || int(g.r, 0, g.q.length - 1) === null)) return null;
+    if (g.mine && g.phase !== 'lobby' && (!Array.isArray(g.order) || !Array.isArray(g.used) || !g.hp || typeof g.hp !== 'object' || int(g.ms, 1000, 99000) === null || int(g.n, 0, 1e6) === null)) return null;
     return g;
   }
   const crew = () => net.room.peers().filter(p => p.kind === 'viewer');
   const hostPeer = () => crew().filter(p => obj(p.presence).h === 1).sort((a, b) => a.peer < b.peer ? -1 : 1)[0];
   // In a knockout only the players still afloat answer; everyone else watches
   const afloat = (all, g) => g.ko ? all.filter(p => Array.isArray(g.alive) && g.alive.includes(p.peer)) : all;
-  const key = g => g.id + '-' + g.r;
+  const key = g => g.id + '-' + (g.mine ? 'm' + g.n : g.r);
+  const hp = (g, p) => int(obj(g.hp)[p.peer], 0, HULLS) || 0;
   const myName = () => (S.nick || '').trim() || 'Diver';
 
   function leave() {
@@ -1281,7 +1373,7 @@ window.fleet = function ({ stage, esc, cap, on, ask, icon, open, home, stop, rep
       stage.innerHTML = `<div class="card"><h2>${SOLO ? "Couldn't connect" : "Online play isn't available here"}</h2><p class="soft">${SOLO ? 'Check your internet connection. Some school and work networks block online games. ' + (window.relayCount ? window.relayCount() + '.' : '') : 'Everyone needs to be signed in to Claude and invited to this game by its owner.'} Party mode works on one phone without any of that.</p></div>${SOLO ? '<button id="retry" class="go" type="button">Try again</button>' : ''}<button id="done" class="go" type="button">Menu</button>`;
       if (SOLO) on('retry', () => start()); return on('done', home);
     }
-    stage.innerHTML = `<div class="card"><h2>Race your friends</h2><p class="soft">Same question, all at once. The rarer your answer, the further you sail.${SOLO ? ' Use a nickname: others in the lobby can see it. ' + window.relayCount() + '.' : ''}</p><label for="nick">Your name<input id="nick" maxlength="14" autocomplete="off" value="${esc(S.nick || '')}" placeholder="Diver"></label><p id="msg" role="status">${esc(note)}</p></div>
+    stage.innerHTML = `<div class="card"><h2>Play with friends</h2><p class="soft">Race on the same questions, or pass the Sea mine. The host picks.${SOLO ? ' Use a nickname: others in the lobby can see it. ' + window.relayCount() + '.' : ''}</p><label for="nick">Your name<input id="nick" maxlength="14" autocomplete="off" value="${esc(S.nick || '')}" placeholder="Diver"></label><p id="msg" role="status">${esc(note)}</p></div>
       <h2 style="font-size:29px">Public lobbies</h2><div id="ads" class="opts"></div>
       <div class="row"><button id="pub" class="go" type="button">Host public</button><button id="priv" type="button">Host private</button></div>
       <form id="codeform" class="card"><label for="code">Join a private lobby<span class="row"><input id="code" style="flex:1 1 130px;text-transform:uppercase" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code"><button style="flex:0 0 88px">Join</button></span></label></form>`;
@@ -1343,12 +1435,63 @@ window.fleet = function ({ stage, esc, cap, on, ask, icon, open, home, stop, rep
   }
   const answerOf = (p, g) => { const a = obj(obj(p.presence).a); return a.k === key(g) ? int(a.v, -1, Q[g.q[g.r]].items.length - 1) : null; };
   function launch() {
+    if (rules.type === '2') return launchMine();
     const old = S.packs; S.packs = rules.pack; const set = pick(rules.ko ? 10 : rules.n, q => q.items.length >= 6); S.packs = old;
     const g = { id: code(), phase: 'ask', r: 0, q: set.map(q => Q.indexOf(q)), sc: {}, pub: net.isPublic, s: rules.s, clash: rules.clash, ...(rules.ko ? { ko: 1, alive: crew().map(p => p.peer).slice(0, MAX) } : {}) };
     net.askedAt = Date.now(); setRace(g); tick();
   }
+  // ---------- Sea mine ----------
+  const mineSet = () => { const old = S.packs; S.packs = rules.pack; const l = pick(10, q => q.items.length >= 20).map(q => Q.indexOf(q)); S.packs = old; return l; };
+  function launchMine() {
+    const order = crew().map(p => p.peer).slice(0, MAX).sort(() => Math.random() - .5);
+    net.askedAt = Date.now(); setRace({ id: code(), mine: 1, phase: 'ask', r: 0, q: mineSet(), n: 0, who: order[0], order, hp: Object.fromEntries(order.map(p => [p, HULLS])), used: [], ms: rules.s * 1000, s: rules.s, sc: {}, pub: net.isPublic }); tick();
+  }
+  const afterMe = (all, g) => { const l = g.order.filter(p => hp(g, { peer: p }) > 0 && all.some(x => x.peer === p)), i = g.order.indexOf(g.who); return g.order.slice(i + 1).concat(g.order.slice(0, i + 1)).find(p => l.includes(p)); };
+  const floating = (all, g) => all.filter(p => hp(g, p) > 0);
+  function steerMine(all, now) {
+    const g = net.g, q = Q[g.q[g.r]];
+    const topic = x => x.r + 1 < x.q.length ? { r: x.r + 1, used: [] } : { r: 0, q: mineSet(), used: [] };
+    if (g.phase === 'ask') {
+      const p = all.find(x => x.peer === g.who);
+      if (!p) { if (floating(all, g).length < 2) return setRace({ ...g, phase: 'end' }); net.askedAt = now; return setRace({ ...g, n: g.n + 1, who: afterMe(all, g), ms: g.s * 1000 }); }
+      const v = answerOf(p, g);
+      if (v !== null && v >= 0 && !g.used.includes(v)) {
+        net.askedAt = now; const used = [...g.used, v], x = { ...g, used };
+        return setRace({ ...x, ...(used.length >= 25 ? topic(x) : {}), n: g.n + 1, who: afterMe(all, g), by: g.who, ms: fuse(g.s, q.items[v].t) * 1000 });
+      }
+      if (v === -1 || now - net.askedAt > g.ms + 2500) { net.shownAt = now; setRace({ ...g, phase: 'show', hp: { ...g.hp, [g.who]: Math.max(0, hp(g, p) - 1) } }); }
+    } else if (g.phase === 'show' && now - net.shownAt > 4500) {
+      if (floating(all, g).length < 2) return setRace({ ...g, phase: 'end' });
+      net.askedAt = now; setRace({ ...g, ...topic(g), phase: 'ask', n: g.n + 1, who: afterMe(all, g), by: null, ms: g.s * 1000 });
+    }
+  }
+  function mineCrew(all, g) {
+    return '<ul class="log">' + g.order.map(id => all.find(p => p.peer === id)).filter(Boolean).concat(all.filter(p => !g.order.includes(p.peer))).map(p => `<li${p.peer === g.who && g.phase === 'ask' ? ' class="now"' : ''}><div>${esc(nameOf(p))}${p.sameTab ? ' (you)' : ''}</div>${!g.order.includes(p.peer) ? 'Watching' : hp(g, p) ? hulls(hp(g, p)) : 'Sunk'}</li>`).join('') + '</ul>';
+  }
+  function mineScreen(all, g) {
+    const q = Q[g.q[g.r]], k = key(g), p = all.find(x => x.peer === g.who), mine = p && p.sameTab, name = p ? nameOf(p) : 'Someone';
+    const used = g.used.map(i => q.items[int(i, 0, q.items.length - 1)]).filter(Boolean), list = used.length ? '<h2 style="font-size:27px">Used</h2>' + chips([...used].reverse()) : '';
+    if (g.phase === 'end') {
+      const w = floating(all, g)[0]; tone([523, 659, 784, 1047]);
+      stage.innerHTML = `<div class="card"><h2>${w ? esc(nameOf(w)) + (w.sameTab ? ', you win!' : ' wins') : 'Everyone sank'}</h2><p class="soft">Last one afloat.</p></div>${mineCrew(all, g)}<div class="row">${net.host ? '<button id="again" class="go" type="button">Play again</button>' : ''}<button id="done" type="button">Leave</button></div>${net.host ? '' : '<p class="soft">The host can start another game.</p>'}`;
+      on('done', home); if (net.host) on('again', () => { setRace({ phase: 'lobby', pub: net.isPublic }); tick(); }); return;
+    }
+    if (g.phase === 'show') { tone([220, 160, 110, 70]); stage.innerHTML = mineBox(false, mine ? 'Boom! You lose a hull' : `Boom! ${name} loses a hull`, p && hp(g, p) ? `${hp(g, p)} left. New topic coming up.` : 'Sunk!') + mineCrew(all, g); return; }
+    const secs = Math.round(g.ms / 1000);
+    if (mine && answerOf(p, g) === null) {
+      ask(q, { secs, sub: 'You have the mine! Name an unused one to pass it on.', taken: used }, item => {
+        if (!net || net.seen !== k + 'ask') return;
+        net.room.presence({ a: { k, v: item ? q.items.indexOf(item) : -1 } }).catch(() => {}); stage.innerHTML = mineBox(!!item, item ? 'Passed!' : 'Too late', item ? item.n : 'The fuse ran out'); tick();
+      });
+      stage.insertAdjacentHTML('beforeend', mineCrew(all, g) + list); return;
+    }
+    if (used.length) chime(used[used.length - 1].t);
+    stage.innerHTML = mineBox(true, `${name} has the mine`, `Name ${q.title}`) + mineCrew(all, g) + list; timer(secs, () => {});
+  }
+
   function steer(all, now) {
     const g = net.g;
+    if (g.mine && g.phase !== 'lobby') return steerMine(all, now);
     if (g.phase === 'ask' && (afloat(all, g).every(p => answerOf(p, g) !== null) || now - net.askedAt > (int(g.s, 10, 60) || 30) * 1000 + 3000)) {
       const q = Q[g.q[g.r]], got = afloat(all, g).map(p => [p.peer, answerOf(p, g)]), res = {}, sc = { ...g.sc };
       got.forEach(([p, v]) => { const alone = v !== null && v >= 0 && (g.clash === false || got.filter(x => x[1] === v).length === 1), n = alone ? pts(q.items[v]) : 0; res[p] = [v === null ? -1 : v, n]; sc[p] = (sc[p] || 0) + n; });
@@ -1377,6 +1520,10 @@ window.fleet = function ({ stage, esc, cap, on, ask, icon, open, home, stop, rep
   function draw(all) {
     const g = net.g; if (!g) return;
     const roster = all.map(p => p.peer + nameOf(p) + obj(p.presence).paint).join(), locked = g.phase === 'ask' ? afloat(all, g).filter(p => answerOf(p, g) !== null).length : 0;
+    if (g.mine && g.phase !== 'lobby') {
+      const m = key(g) + g.phase + (g.phase === 'end' ? net.host : '');
+      if (m !== net.seen) { net.seen = m; stop(); mineScreen(all, g); } $('pts').textContent = ''; return;
+    }
     const main = g.phase === 'lobby' ? 'lobby' + roster + net.host : g.phase === 'ask' ? key(g) : key(g) + g.phase + net.host;
     if (main !== net.seen) {
       const was = net.seen; net.seen = main; stop();
@@ -1385,15 +1532,16 @@ window.fleet = function ({ stage, esc, cap, on, ask, icon, open, home, stop, rep
     const w = $('waiting'); if (w) w.textContent = `${locked} of ${afloat(all, g).length} have answered`;
     if ($('pts')) $('pts').textContent = g.phase === 'lobby' ? '' : score(g, all.find(p => p.sameTab) || {});
   }
+  const HELP = 'Name an unused answer to pass the mine on. Rare answers give the next player less time. Three hulls each, last one afloat wins.';
   const opts = (l, v) => l.map(x => `<option${x === v ? ' selected' : ''}>${x}</option>`).join('');
   function lobbyScreen(all, fresh) {
     stage.innerHTML = `<div class="card"><p class="soft">${net.isPublic ? 'Public lobby' : 'Private lobby'}</p><h2>Code ${net.code}</h2><p class="soft">${net.isPublic ? `Anyone ${SOLO ? 'who opens this website' : 'in the game'} can join from the list, or with this code.` : 'Only people with this code can join.'}</p><button id="copycode" class="ghost" type="button">Copy code</button></div>
       <h2 style="font-size:29px">Aboard, ${all.length} of ${MAX}</h2>${lanes(all, {})}
-      ${net.host ? `<div class="card"><h2 style="font-size:29px">Race rules</h2><div class="rules"><label for="rm" style="grid-column:1/-1">Race type<select id="rm"><option value="0">Classic: highest score wins</option><option value="1"${rules.ko ? ' selected' : ''}>Knockout: lowest score sinks</option></select></label><label for="rn" id="rnl"${rules.ko ? ' hidden' : ''}>Rounds<select id="rn">${opts([3, 5, 7, 10], rules.n)}</select></label><label for="rs">Seconds<select id="rs">${opts([15, 20, 30, 45, 60], rules.s)}</select></label><label for="rp">Topics<select id="rp">${opts(['All', ...new Set(Q.map(q => q.pack))], rules.pack)}</select></label><label for="rc">Same answer<select id="rc"><option value="1">Nobody scores</option><option value="0"${rules.clash ? '' : ' selected'}>Everyone scores</option></select></label></div></div><button id="launch" class="go" type="button"${all.length < 2 ? ' disabled' : ''}>${all.length < 2 ? 'Waiting for another player' : 'Start the race'}</button>` : '<p>Waiting for the host to start.</p>'}`;
+      ${net.host ? `<div class="card"><h2 style="font-size:29px">Race rules</h2><div class="rules"><label for="rm" style="grid-column:1/-1">Race type<select id="rm"><option value="0">Classic: highest score wins</option><option value="1"${rules.type === '1' ? ' selected' : ''}>Knockout: lowest score sinks</option><option value="2"${rules.type === '2' ? ' selected' : ''}>Sea mine: pass it before it blows</option></select></label><label for="rn" id="rnl"${rules.type !== '0' ? ' hidden' : ''}>Rounds<select id="rn">${opts([3, 5, 7, 10], rules.n)}</select></label><label for="rs">Seconds<select id="rs">${opts([15, 20, 30, 45, 60], rules.s)}</select></label><label for="rp">Topics<select id="rp">${opts(['All', ...new Set(Q.map(q => q.pack))], rules.pack)}</select></label><label for="rc" id="rcl"${rules.type === '2' ? ' hidden' : ''}>Same answer<select id="rc"><option value="1">Nobody scores</option><option value="0"${rules.clash ? '' : ' selected'}>Everyone scores</option></select></label></div><p id="minehelp" class="soft"${rules.type === '2' ? '' : ' hidden'}>${HELP}</p></div><button id="launch" class="go" type="button"${all.length < 2 ? ' disabled' : ''}>${all.length < 2 ? 'Waiting for another player' : 'Start'}</button>` : '<p>Waiting for the host to start.</p>'}`;
     if (fresh) replay(stage, 'in'); else chime(2);
     on('copycode', async () => { try { await navigator.clipboard.writeText(net.code); $('copycode').textContent = 'Copied'; } catch (e) { $('copycode').textContent = 'Copying was blocked here'; } });
     if (!net.host) return;
-    [['rn', 'n', Number], ['rs', 's', Number], ['rp', 'pack', String], ['rc', 'clash', v => v === '1'], ['rm', 'ko', v => { $('rnl').hidden = v === '1'; return v === '1'; }]].forEach(([id, k, f]) => $(id).addEventListener('change', e => { rules[k] = f(e.target.value); }));
+    [['rn', 'n', Number], ['rs', 's', Number], ['rp', 'pack', String], ['rc', 'clash', v => v === '1'], ['rm', 'type', v => { $('rnl').hidden = v !== '0'; $('rcl').hidden = v === '2'; $('minehelp').hidden = v !== '2'; rules.ko = v === '1'; return v; }]].forEach(([id, k, f]) => $(id).addEventListener('change', e => { rules[k] = f(e.target.value); }));
     on('launch', launch);
   }
   function askScreen(all, g) {
@@ -1410,9 +1558,8 @@ window.fleet = function ({ stage, esc, cap, on, ask, icon, open, home, stop, rep
     const q = Q[g.q[g.r]], res = obj(g.res), row = p => { const r = Array.isArray(res[p.peer]) ? res[p.peer] : []; const i = int(r[0], 0, q.items.length - 1); return { item: i === null ? null : q.items[i], n: int(r[1], 0, 100) || 0 }; };
     const rows = all.filter(p => !g.ko || Array.isArray(res[p.peer])).map(p => [p, row(p)]).sort((a, b) => b[1].n - a[1].n), mine = (rows.find(r => r[0].sameTab) || [])[1];
     chime(mine && mine.n ? mine.item.t : 0);
-    const missed = q.items.filter(i => i.t === 5 && !rows.some(r => r[1].item === i)).slice(0, 4);
     stage.innerHTML = `<p class="soft">Round ${g.r + 1} of ${g.q.length}</p><h2>${esc(cap(q.title))}</h2><ul class="log">${rows.map(([p, r]) => `<li>${icon(r.item ? r.item.t : 0)}<div>${esc(nameOf(p))}${p.sameTab ? ' (you)' : ''}<small>${r.item ? esc(r.item.n) + (r.n ? '' : ', same as someone else') : 'No answer'}${g.ko && !afloat([p], g).length ? '. Sunk!' : ''}</small></div><b>+${r.n}</b></li>`).join('')}</ul>${g.ko && rows.length && rows.every(([p]) => afloat([p], g).length) ? '<p>A tie, so nobody sinks this round.</p>' : ''}${lanes(all, g)}
-      ${net.host ? `<button id="next" class="go" type="button">${last(g) ? 'See the winner' : 'Next round'}</button>` : '<p class="soft">The next screen comes by itself.</p>'}${missed.length ? '<h2 style="font-size:27px">Treasures nobody found</h2>' + chips(missed) : ''}`;
+      ${net.host ? `<button id="next" class="go" type="button">${last(g) ? 'See the winner' : 'Next round'}</button>` : '<p class="soft">The next screen comes by itself.</p>'}`;
     replay(stage, 'in'); if (net.host) on('next', next);
   }
   function endScreen(all, g) {
@@ -1562,7 +1709,7 @@ const missText = (r, text) => r.miss === 'real' ? `${r.name} is real, but it doe
 const on = (id, f) => $(id).addEventListener('click', f);
 
 // Ask one question. cb gets the accepted answer or null.
-function ask(q, { secs = 0, sub = '', hint = false }, cb) {
+function ask(q, { secs = 0, sub = '', hint = false, taken = [] }, cb) {
   let over = false, hinted = false, clue = null, shown = 0;
   const end = item => { if (over) return; over = true; stop(); cb(item, hinted); };
   stage.innerHTML = `<div class="card"><p class="soft">${esc(sub)}</p><h2>Name ${esc(q.title)}</h2>
@@ -1573,8 +1720,8 @@ function ask(q, { secs = 0, sub = '', hint = false }, cb) {
   $('form').addEventListener('submit', e => {
     e.preventDefault();
     const r = check(q, inp.value);
-    if (r.item) return end(r.item);
-    $('msg').textContent = missText(r, inp.value.trim()); inp.select(); chime(0); replay(inp, 'shake');
+    if (r.item && !taken.includes(r.item)) return end(r.item);
+    $('msg').textContent = r.item ? `${r.item.n} has been used.` : missText(r, inp.value.trim()); inp.select(); chime(0); replay(inp, 'shake');
   });
   if (hint) on('hint', () => {
     // Same answer each time, two more letters per tap, so nobody gets stuck
@@ -1582,17 +1729,14 @@ function ask(q, { secs = 0, sub = '', hint = false }, cb) {
     $('msg').textContent = `${TIER[clue.t][0]}: ` + clue.n.split('').map((c, i, a) => i < shown - 1 || a[i - 1] === ' ' ? c : /[\p{L}\d]/u.test(c) ? '·' : c).join('');
     $('hint').textContent = 'More letters';
   });
-  timer(secs, () => end(check(q, inp.value).item || null));
+  timer(secs, () => { const i = check(q, inp.value).item; end(i && !taken.includes(i) ? i : null); });
 }
 function reveal(q, item, got, next, label = 'Next') {
-  chime(item ? item.t : 0);
+  setTimeout(() => { if ($('haul')) chime(item ? item.t : 0); }, ART.diveTime(item ? item.t : 0) * 1000);
   if (item && item.t === 5) { S.treasure++; save(); }
   const fresh = item ? keep(q, item) : '';
-  const missed = shuffle(q.items.filter(i => i !== item && i.t >= 4)).slice(0, 5);
-  stage.innerHTML = `<div class="find card" role="status"><canvas id="haul" aria-hidden="true"></canvas><div class="txt"><div class="big">${item ? esc(item.n) : 'Nothing this time'}</div><p class="soft">${item ? `${TIER[item.t][0]}, +${got}` : 'No points for this one'}</p>${fresh ? `<span class="new">${fresh}</span>` : ''}</div></div>
-    <button id="next" class="go" type="button">${label}</button>
-    ${missed.length ? '<h2 style="font-size:27px">Rarer ones to remember</h2>' + chips(missed) : ''}
-    <details><summary>All ${q.items.length} answers for “${esc(q.title)}”</summary>${allAnswers(q, [item])}</details>`;
+  stage.innerHTML = `<div class="find card" role="status"><canvas id="haul" aria-hidden="true"></canvas><div class="txt" style="animation-delay:${ART.diveTime(item ? item.t : 0)}s"><div class="big">${item ? esc(item.n) : 'Nothing this time'}</div><p class="soft">${item ? `${TIER[item.t][0]}, +${got}` : 'No points for this one'}</p>${fresh ? `<span class="new">${fresh}</span>` : ''}</div></div>
+    <button id="next" class="go" type="button">${label}</button>`;
   on('next', next); $('next').focus({ preventScroll: true });
   ART.haul($('haul'), item ? item.t : 0);
 }
@@ -1671,7 +1815,7 @@ function rush(q) {
   const end = () => {
     if (over) return; over = true;
     S.treasure += got.filter(i => i.t === 5).length;
-    finish('rush', game.total, `points, ${got.length} of ${q.items.length} found`, `<h2 style="font-size:27px">${esc(cap(q.title))}</h2><p class="soft">The ones you found are in white.</p>` + allAnswers(q, got), () => rush(single ? q : null));
+    finish('rush', game.total, `points, ${got.length} of ${q.items.length} found`, `<h2 style="font-size:27px">${esc(cap(q.title))}</h2>` + chips(got), () => rush(single ? q : null));
   };
   const enter = quiet => {
     const r = check(q, inp.value), i = r.item;
@@ -1738,16 +1882,45 @@ const topic = () => {
   }, topic, `out of ${deck.length * 5}`);
 };
 
+// Sea mine: answer to pass the mine on. A rare answer shortens the next player's fuse. Three hulls each.
+const HULLS = 3, fuse = (base, t) => Math.max(5, base - (t ? (t - 1) * 2 : 0));
+const hulls = n => `<span class="hulls" role="img" aria-label="${n} of ${HULLS} hulls">` + Array.from({ length: HULLS }, (_, i) => `<i${i < n ? '' : ' class="gone"'}></i>`).join('') + '</span>';
+const mineBox = (live, big, small) => `<div class="mine${live ? ' live' : ''}">${ART.svg(live ? 'mine' : 'boom')}<div><div class="big">${esc(big)}</div><p>${esc(small)}</p></div></div>`;
+const mineTopics = n => pick(n, q => q.items.length >= 20);
+
 let crew = ['Player 1', 'Player 2'];
 function party() {
   open('Party');
   const setup = () => {
     stage.innerHTML = `<h2>Who's playing?</h2><p class="soft">Pass the phone around. Everyone answers the same question in secret, and if two people match, neither scores.</p>${crew.map((n, i) => `<input id="p${i}" maxlength="16" aria-label="Name of player ${i + 1}" value="${esc(n)}">`).join('')}
-      <div class="row">${crew.length < 6 ? '<button id="plus" class="ghost" type="button">Add player</button>' : ''}${crew.length > 2 ? '<button id="minus" class="ghost" type="button">Remove last</button>' : ''}</div><button id="start" class="go" type="button">Start, 5 rounds</button>`;
+      <div class="row">${crew.length < 6 ? '<button id="plus" class="ghost" type="button">Add player</button>' : ''}${crew.length > 2 ? '<button id="minus" class="ghost" type="button">Remove last</button>' : ''}</div><h2 style="font-size:29px">Pick a game</h2><button id="start" class="go" type="button">Secret answers, 5 rounds</button><button id="mine" type="button">Sea mine, last one afloat</button><p class="soft">Sea mine: name an unused answer to pass the mine on. Rare answers give the next player less time.</p>`;
+    on('mine', () => { read(); mines(); });
     const read = () => { crew = crew.map((n, i) => $('p' + i).value.trim() || 'Player ' + (i + 1)); };
     if ($('plus')) on('plus', () => { read(); crew.push('Player ' + (crew.length + 1)); setup(); });
     if ($('minus')) on('minus', () => { read(); crew.pop(); setup(); });
     on('start', () => { read(); play(); });
+  };
+  const mines = () => {
+    const hp = crew.map(() => HULLS); let deck = [], q = null, used = [], at = Math.floor(Math.random() * crew.length), secs = 20;
+    const list = () => '<ul class="log">' + crew.map((n, i) => `<li${i === at ? ' class="now"' : ''}><div>${esc(n)}</div>${hp[i] ? hulls(hp[i]) : 'Sunk'}</li>`).join('') + '</ul>';
+    const move = () => { do at = (at + 1) % crew.length; while (!hp[at]); };
+    const fresh = () => { if (!deck.length) deck = mineTopics(12); q = deck.pop(); used = []; secs = 20; };
+    const turn = () => {
+      stage.innerHTML = mineBox(true, `Pass the phone to ${crew[at]}`, `${secs} seconds on the fuse`) + `<button id="ready" class="go" type="button">I'm ${esc(crew[at])}, give me the mine</button>${list()}`;
+      replay(stage, 'in');
+      on('ready', () => ask(q, { secs, sub: `${crew[at]} has the mine. ${used.length} used so far.`, taken: used }, item => {
+        if (item) { used.push(item); chime(item.t); secs = fuse(20, item.t); move(); if (used.length >= 25) fresh(); return turn(); }
+        hp[at]--; tone([220, 160, 110, 70]); const lost = at; move();
+        const left = hp.filter(Boolean).length;
+        stage.innerHTML = mineBox(false, `Boom! ${crew[lost]} loses a hull`, hp[lost] ? `${hp[lost]} left` : 'Sunk') + `<button id="next" class="go" type="button">${left > 1 ? 'New topic' : 'See the winner'}</button>${list()}`;
+        on('next', () => {
+          if (left > 1) { fresh(); return turn(); }
+          S.games++; save(); tone([523, 659, 784, 1047]); stage.innerHTML = `<div class="card"><h2>${esc(crew[hp.findIndex(Boolean)])} wins</h2><p class="soft">Last one afloat.</p></div><div class="row"><button id="again" class="go" type="button">Rematch</button><button id="done" type="button">Menu</button></div>`;
+          on('again', mines); on('done', home);
+        });
+      }));
+    };
+    fresh(); turn();
   };
   const play = () => {
     const deck = pick(5, q => q.items.length >= 8), score = crew.map(() => 0); let r = 0;
@@ -1765,7 +1938,7 @@ function party() {
         if (i >= crew.length) {
           const p = got.map((g, k) => g && got.every((h, m) => m === k || h !== g) ? pts(g) : 0);
           p.forEach((x, k) => score[k] += x); chime(Math.max(...got.map(g => g ? g.t : 0)));
-          stage.innerHTML = `<p class="soft">Round ${r} of ${deck.length}</p><h2>${esc(cap(q.title))}</h2><ul class="log">${got.map((g, k) => `<li>${icon(g ? g.t : 0)}<div>${esc(crew[k])}<small>${g ? esc(g.n) + (p[k] ? '' : ', matched someone') : 'No answer'}</small></div><b>+${p[k]}</b></li>`).join('')}</ul><h2 style="font-size:27px">Standings</h2>${table()}<button id="next" class="go" type="button">${r < deck.length ? 'Next round' : 'See the winner'}</button><details><summary>All ${q.items.length} answers</summary>${allAnswers(q, got)}</details>`;
+          stage.innerHTML = `<p class="soft">Round ${r} of ${deck.length}</p><h2>${esc(cap(q.title))}</h2><ul class="log">${got.map((g, k) => `<li>${icon(g ? g.t : 0)}<div>${esc(crew[k])}<small>${g ? esc(g.n) + (p[k] ? '' : ', matched someone') : 'No answer'}</small></div><b>+${p[k]}</b></li>`).join('')}</ul><h2 style="font-size:27px">Standings</h2>${table()}<button id="next" class="go" type="button">${r < deck.length ? 'Next round' : 'See the winner'}</button>`;
           on('next', round); return;
         }
         stage.innerHTML = `<p class="soft">Round ${r} of ${deck.length}</p><h2>Pass the phone to ${esc(crew[i])}</h2><button id="ready" class="go" type="button">I'm ${esc(crew[i])}, show the question</button>`;
@@ -1797,7 +1970,7 @@ function book() {
 }
 
 // ---------- home ----------
-const net = window.fleet({ stage, esc, cap, on, ask, icon, open, home, stop, replay, chime, tone, chips, pick, pts, Q, S, save, PAINTS });
+const net = window.fleet({ stage, esc, cap, on, ask, icon, open, home, stop, timer, replay, chime, tone, chips, pick, mineBox, hulls, fuse, HULLS, pts, Q, S, save, PAINTS });
 const MODES = [
   ["Today's seven", () => S.daily && S.daily.day === dayNo() ? `Done today: ${S.daily.total} out of 700` : 'Seven questions, new every day', daily],
   ['Quick seven', 'Seven random questions', free],
@@ -1806,11 +1979,11 @@ const MODES = [
   ['Imposter', 'Spot the one that doesn\'t fit', imposter],
   ['Which is rarer?', 'Two answers, one deep cut', rarer],
   ['Guess the topic', 'Work it out from the answers', topic],
-  ['Party', '2 to 6 players, one phone', party],
+  ['Party', 'Two games on one phone', party],
   ['Calm waters', 'No clock, with hints', calm],
   ['Answer book', `All ${Q.length} questions with answers`, book],
   ['Harbour', 'Collection, badges, paints', harbour],
-  ['Fleet race', 'Live online, public or private lobbies', () => net.start()]
+  ['Fleet race', 'Online races and Sea mine with friends', () => net.start()]
 ];
 $('modes').innerHTML = MODES.map((m, i) => `<button type="button"${i === 0 || i === 11 ? ' class="wide"' : ''}>${ART.svg('m' + i)}<b>${m[0]}</b><span></span></button>`).join('');
 [...$('modes').children].forEach((b, i) => { b.style.setProperty('--i', i); b.addEventListener('click', () => MODES[i][2]()); });
